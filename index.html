@@ -10,7 +10,7 @@
 /* VOICE: a seminar talk — precise, calm, generous with air; the maths leads.
    IDEA: a lab notebook beside a chalk talk: every claim sits next to a live computation.
    PICTURE: the (W,Z) phase plane at gamma=7/5, drawn on a deep-teal plate, the smooth profile leaving P_s.
-   COLOUR and TYPE: white paper, deep teal plates, coral for the profile, aqua for barriers; Newsreader + Inter.
+   COLOUR and TYPE: white paper, deep teal plates, orange for the profile, aqua for barriers; Newsreader + Inter.
    LAYOUT: one section per "slide", figure-first, controls under each figure, stacked on phones. */
 :root{color-scheme:light dark;
 --bg:#ffffff;--ink:#14181b;--mut:#56626b;
@@ -158,7 +158,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    <p class="read" id="fullRead" style="margin-top:10px"></p>
   </div>
   <div>
-   <p>The compactified phase portrait in Figure 1 shows the system of equations for \(\gamma=\frac75\) and \(r=1.079404\). The coral curve is the smooth profile, and the white and red curves are the sonic loci \(D_Z=0\) and \(D_W=0\) respectively. You can see how the solution depends on \(r\) by moving the slider, and you can click anywhere on the portrait to see the trajectory through that point, traced out in light blue.</p>
+   <p>The compactified phase portrait on the left shows the system of equations for \(\gamma=\frac75\) and \(r=1.079404\). The orange curve is the smooth profile, and the white and red curves are the sonic loci \(D_Z=0\) and \(D_W=0\) respectively. You can see how the solution depends on \(r\) by moving the slider, and you can click anywhere on the portrait to see the trajectory through that point, traced out in light blue.</p>
    <p>\(P_0\) is a point in the compactified phase portrait with a finite value of \(U\) but \(S=\infty\). It represents the value of \((\bar{U}/R, \bar{S}/R)\) at the origin for our profiles. \(P_\infty\) represents the values of our profiles at \(R=\infty\). It is equal to \((0,0)\) since both profiles decay. \(P_s\) is a regular sonic point of the system, allowing integral curves to pass through it. Thus, we aim to construct solutions joining \(P_0\) and \(P_\infty\), passing through \(P_s\). For the purposes of this talk, we shall focus on the part constructing solutions from \(P_s\) to \(P_\infty\).</p>
    <div class="ctl" style="flex-direction:column;align-items:flex-start">
     <label for="dr">r − r<sub>match</sub> = <b class="read" id="drV">0</b></label>
@@ -167,7 +167,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
     <label><input type="checkbox" id="fField" checked> direction field</label>
     <label><input type="checkbox" id="fSonic" checked> sonic lines</label>
    </div>
-   <p class="note">The slider is on a log scale from 10⁻¹² to 10⁻³. The matched value of \(r\) is found in the browser by bisection, to double precision. Moving r even slightly sends the \(\xi<0\) half into a sonic line instead of \(P_0\): matching the two ends is a codimension-one condition, solved by shooting in \(r\).</p>
+   <p class="note">The slider is on a log scale from 10⁻¹² to 10⁻³, because the match is extremely sensitive: moving r even slightly sends the \(\xi<0\) half toward a sonic line instead of \(P_0\), so only a narrow, finely-tuned range of r actually lands on it.</p>
    <div class="legend"><span><i class="sw" style="background:#ffb59e"></i>smooth profile</span><span><i class="sw" style="background:#fff"></i>\(D_Z=0\)</span><span><i class="sw" style="background:#ff6b6b"></i>\(D_W=0\)</span><span><i class="sw" style="background:#bfe9ff"></i>your traces</span></div>
    <p class="note" style="margin-top:12px">Coordinates: \(U=\tfrac12(W+Z)\) and \(H=S/\sqrt\alpha=\tfrac12(W-Z)\), shown as \(X=U/(1+|U|)\) and \(Y=H/(1+H)\). This puts \(S=\infty\) at \(Y=1\) and \(U=\pm\infty\) at the sides. The sonic lines are \(H=\pm(1+U)/\alpha\).</p>
   </div>
@@ -176,7 +176,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 
 <section class="band" id="directions"><div class="wrap">
  <h2>Try the two sonic directions</h2>
- <p>There are two choices of tangent at \(P_s\): \(v_+\) and \(v_-\). Taking \(v_+\), it turns out to be impossible to join \(P_0\) to \(P_\infty\) by a smooth solution at all — a global solution still exists, but only by introducing a discontinuity like a shock, jumping from one point of the phase portrait to another. Buckmaster, Cao-Labora, and Gómez-Serrano instead take the \(v_-\) direction, and so do we. But even along \(v_-\), smoothness isn't automatic for every \(r\): the trajectory can hit \(D=0\) somewhere other than \(P_s\) and stop there. What they show is that for every \(\gamma>1\) there is some sufficiently large odd \(n\), for some \(r^{(n)}(\gamma)\in(r_n(\gamma),r_{n+1}(\gamma))\) for which the solution is smooth all the way to \(P_\infty\); for \(\gamma=7/5\) specifically, this holds for <em>every</em> sufficiently large odd \(n\), with \(r^{(n)}\in(r_n,r_{n+1})\) (\(r_j\) is defined in "Local construction near the sonic point" below). This talk focuses on the \(\gamma=7/5\) case.</p>
+ <p>There are two choices of tangent at \(P_s\): \(v_+\) and \(v_-\). Taking \(v_+\), it turns out to be impossible to join \(P_0\) to \(P_\infty\) by a smooth solution at all — a global solution still exists, but only by introducing a discontinuity like a shock, which allows one to jump from one point of the phase portrait to another. Thus we follow Buckmaster, Cao-Labora, and Gómez-Serrano and take the \(v_-\) direction. However, even in this case, for a regular \(r\), the existence of the solution might not be possible: the trajectory can hit \(D=0\) somewhere other than \(P_s\) and stop there. They show that for every \(\gamma>1\), there is a parameter \(r^{(3)}(\gamma)\in(r_3(\gamma),r_4(\gamma))\) for which a smooth solution connecting \(P_0\) and \(P_\infty\) exists. For \(\gamma=7/5\) specifically, they go further: this holds for every sufficiently large odd \(n\), for some \(r^{(n)}\in(r_n,r_{n+1})\) (\(r_j\) is defined in "Local construction near the sonic point" below). We focus on this \(\gamma=7/5\) case.</p>
  <p class="note">On the graph below, you can trace branches for either direction and see what happens; the result shown is for the value of \(r\) at which a smooth solution exists.</p>
  <div class="hgrid" style="grid-template-columns:minmax(0,8fr) minmax(0,4fr)">
   <div class="fig tall plate" style="min-height:min(620px,75vh)"><canvas id="cvDir" role="img" aria-label="Trajectories through the sonic point along v minus or v plus"></canvas></div>
@@ -198,7 +198,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 
 <section class="band" id="riemann"><div class="wrap">
  <h2>Riemann invariants</h2>
- <p>With \(w=u+\sigma\), \(z=u-\sigma\) and \(w=\tfrac1r\tfrac{R}{T-t}W(\xi)\), \(z=\tfrac1r\tfrac{R}{T-t}Z(\xi)\), the system splits so that only one denominator vanishes at the sonic point:</p>
+ <p>With \(w=u+\sigma\), \(z=u-\sigma\) and \(w=\tfrac1r\tfrac{R}{T-t}W(\xi)\), \(z=\tfrac1r\tfrac{R}{T-t}Z(\xi)\), the system splits so that only the denominator of the \(Z\) equation vanishes at the sonic point:</p>
  <div class="box">
  \begin{equation}
  \begin{cases}
@@ -215,7 +215,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 <section class="band" id="outline"><div class="wrap">
  <div>
   <h2>Outline of the construction</h2>
-  <p>The full construction consists of constructing a solution from \(P_0\) to \(P_s\), continuing a smooth sonic profile from \(P_s\) to \(P_\infty\) and using a shooting argument in \(r\) to match the two. This talk focuses on the showing the existence of the smooth profile from \(P_s\) to \(P_\infty\) and on the Taylor coefficient estimates needed for it.</p>
+  <p>The full construction consists of constructing a solution from \(P_0\) to \(P_s\), continuing a smooth sonic profile from \(P_s\) to \(P_\infty\) and using a shooting argument in \(r\) to match the two. This talk focuses on showing the existence of the smooth profile from \(P_s\) to \(P_\infty\) and on the Taylor coefficient estimates needed for it.</p>
+  <p>For context, here is how that shooting argument works: following the \(v_-\) direction from \(P_s\), the far-field branch (\(\xi>0\)) reaches \(P_\infty\) for \(r\) anywhere in \((r_3,r_4)\), but the origin-side branch (\(\xi<0\)) is more delicate: we can show there exists some \(r\) such that it runs into \(D_W=0\), and some \(r\) such that it runs into \(D_Z=0\). Continuity in \(r\) then forces some value in between at which the origin-side branch reaches \(P_0\) exactly. That value is \(r^{(3)}\), numerically \(\approx1.07940\), the value used in the figures above. The \(r\) slider on the phase portrait in the geometric picture above helps visualize this: move it off the matched value and you can see the trajectory miss \(P_0\) on one side or the other.</p>
   <h3>Local construction near the sonic point</h3>
   <p>To analyze the profile near the sonic point, we change variables \(\xi\mapsto\psi\) so that \(\partial_\psi=-D_WD_Z\,\partial_\xi\). The system then becomes</p>
   <div class="box">
@@ -246,12 +247,12 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   <h3>From \(P_s\) to \(P_\infty\): two barriers</h3>
   <div class="grid2">
    <div>
-    <p>A <b>near barrier</b> (the truncated Taylor polynomial) controls the profile close to \(P_s\); a <b>far barrier</b> (a cubic) controls it on the way out to \(P_\infty\). Once the two barriers meet, and the vector field crosses each of them in the right direction, the profile is trapped between them and can only converge to \(P_\infty\). These two barriers only need to stop the profile from crossing them from below; bounding it from above is easier, and simpler curves are enough for that half. Near \(P_s\) the near barrier looks almost identical to the solution itself — it's built from the same truncated Taylor data — but the true profile actually lies just above it, which is exactly why it can be used as a barrier from below; the field there is nearly tangent to the curve, but it still points inward.</p>
+    <p>A <b>near barrier</b> (the truncated Taylor polynomial) controls the profile close to \(P_s\); a <b>far barrier</b> (a cubic) controls it on the way out to \(P_\infty\). Once the two barriers meet and the vector field crosses each of them in the right direction, the profile is trapped between them and can only converge to \(P_\infty\). These two barriers only need to stop the profile from crossing them from below; bounding it from above is easier, and simpler curves are enough for that half. Near \(P_s\) the near barrier looks almost identical to the solution itself — it's built from the same truncated Taylor data — but the true profile actually lies just above it, which is exactly why it can be used as a barrier from below. The field there is nearly tangent to the curve, but it still points inward.</p>
    </div>
    <div>
     <div class="fig tall plate"><canvas id="cvOutBar" role="img" aria-label="Near and far barriers with the vector field and the true profile trapped between them"></canvas></div>
     <div class="legend"><span><i class="sw" style="background:#7fe0c5"></i>near barrier</span><span><i class="sw" style="background:#9ec9ff"></i>far barrier</span><span><i class="sw" style="background:#ffb59e"></i>profile</span><span><i class="sw" style="background:#ffe066"></i>field, crossing a barrier</span></div>
-    <p class="note">The field points inward along both curves the whole way from \(P_s\) to \(P_\infty\), so a trajectory that starts between them — the true profile, in coral — can never cross out. The yellow arrows sit right on the near barrier to show that directly, since the background field is too faint there; even though the field looks almost tangential to the barrier, its normal component still points inward. The inset zooms in on the same stretch near \(P_s\). The Barriers section below works out exactly why, piece by piece.</p>
+    <p class="note">The field points inward along both curves the whole way from \(P_s\) to \(P_\infty\), so a trajectory that starts between them — the true profile, in orange — can never cross out. The yellow arrows sit right on the near barrier to show that directly. Even though the field looks almost tangential to the barrier, its normal component still points inward. The inset zooms in on the same stretch near \(P_s\).</p>
    </div>
   </div>
   <h3>Our contribution</h3>
@@ -284,12 +285,15 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    $$D_{W,0}W_m=N_{W,m-1}-\sum_{j=0}^{m-2}\binom{m-1}{j}D_{W,m-1-j}W_{j+1}$$
    $$D_{Z,1}\,(m-k)\,Z_m=-\sum_{j=1}^{m-2}\binom{m}{j}D_{Z,m-j}Z_{j+1}+\big(N_{Z,m}-\partial_ZN_Z(P_s)Z_m\big)-Z_1W_m\,\partial_WD_Z(P_s)$$
    </div>
-   <p>The factor \(m-k\) is the whole story. When \(k\) is close to an integer \(n\), \(Z_n\) is of size \(|k-n|^{-1}\). Every later coefficient inherits this, so the series cannot be controlled with fixed constants. The sign of \(Z_n\) also flips as \(k\) crosses \(n\).</p>
+   <p>The factor \(m-k\) drives the behavior of the recurrence. When \(k\) is close to an integer \(n\), \(Z_n\) is of size \(|k-n|^{-1}\). Every later coefficient inherits this, so the series cannot be controlled with fixed constants. In particular, we have the bounds</p>
+   <div class="box">$$|W_m|\lesssim_m1+|k-n|^{-\lfloor(m-2)/(n-1)\rfloor}$$
+   $$|Z_m|\lesssim_m1+|k-n|^{-\lfloor(m-1)/(n-1)\rfloor}$$</div>
+   <p>So \(W_m=O(1)\) whenever \(m\le n\), and \(Z_m=O(1)\) whenever \(m&lt;n\). At \(m=n\) itself, \(Z_n=O(1+|k-n|^{-1})\), and its sign flips as \(k\) crosses \(n\). The proof of convergence of the Taylor series coefficients and these bounds is deferred to the "Local construction at the sonic point" section towards the end of the talk.</p>
   </div>
   <div>
    <div class="fig panel" style="padding:0"><svg id="svgCoef" role="img" aria-label="Magnitude of Taylor coefficients against n"></svg></div>
    <div class="legend"><span><i class="sw" style="background:var(--coral)"></i>filled dot: coefficient &gt; 0</span><span>hollow dot: &lt; 0</span></div>
-   <p class="note">These are the actual stored coefficients for \(1\le n\le17\,500\): the sign of \(Z_n\) alternates at every step, and \(|Z_n/n!|\) grows steadily across the whole range — the same small-divisor effect above, just far past where it can be computed live.</p>
+   <p class="note">These are the actual stored coefficients for \(1\le n\le17\,500\): the sign of \(Z_n\) alternates at every step, and \(|Z_n/n!|\) grows steadily across the whole range — the same small-divisor effect above.</p>
   </div>
  </div>
 </div></section>
@@ -300,17 +304,17 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   $$z_n=\frac{Z_n}{n!},\qquad \widehat z_n=\frac{z_n}{\mathcal C_n},\qquad \mathcal C_n=\frac{1}{n+1}\binom{2n}{n}.$$
   <p>The binomial weights then cancel exactly, since \(\binom{n}{j}\,j!\,(n-j)!=n!\):</p>
   <div class="box">$$\sum_{j}\binom{n}{j}|Z_jZ_{n-j}| = n!\sum_j \mathcal C_j\mathcal C_{n-j}\,|\widehat z_j\widehat z_{n-j}|.$$</div>
-  <p>By the Catalan convolution identity \(\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}=\mathcal C_{n+1}\), together with \(3\mathcal C_n\le\mathcal C_{n+1}<4\mathcal C_n\) for \(n\ge4\), the weights \(\mathcal C_j\mathcal C_{n-j}\) themselves already sum to essentially \(\mathcal C_{n+1}\) — that's the main piece of combinatorics the induction relies on. What's left is to control how large the normalised terms \(\widehat z_j\widehat z_{n-j}\) can be across the convolution, which is what we prove next.</p>
+  <p>By the Catalan convolution identity \(\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}=\mathcal C_{n+1}\), together with \(3\mathcal C_n\le\mathcal C_{n+1}<4\mathcal C_n\) for \(n\ge4\), the weights \(\mathcal C_j\mathcal C_{n-j}\) themselves already sum to essentially \(\mathcal C_{n+1}\) — that's the main piece of combinatorics the induction relies on. It remains to control how large the normalised terms \(\widehat z_j\widehat z_{n-j}\) can be across the convolution, which we prove next.</p>
 </div></section>
 
 <section class="band" id="estimates"><div class="wrap">
  <h2>Estimates on normalized Taylor coefficients</h2>
  <div class="grid2">
   <div>
-   <p>The main lemma. There is \(\kappa_0\) such that for \(k=\kappa>\kappa_0\), \(\kappa\notin\mathbb Z\), and indices \(n<\kappa+2\), the following hold:</p>
+   <p><strong>The main lemma:</strong> there is \(\kappa_0\) such that for \(k=\kappa>\kappa_0\), \(\kappa\notin\mathbb Z\), and indices \(n<\kappa+2\), the following hold:</p>
    <div class="box">
    $$|W_j|\le 4|Z_{j-1}|\ (1\le j),\qquad |\widehat z_j\widehat z_{n-j}|\le 49\,|\widehat z_n|\ (0\le j\le n),\qquad |\widehat z_{n-1}|<|\widehat z_n|\ (n\ge n_0),$$
-   $$\Big|\widehat z_n-\tfrac{C_*}{4}\tfrac{n\kappa}{\kappa-n}\widehat z_{n-1}\Big|\le 0.049\,\Big|\tfrac{C_*}{4}\tfrac{n\kappa}{\kappa-n}\widehat z_{n-1}\Big|\ (n\ge n_0),\qquad C_*=\lim_{r\to r^*}\frac{D_{Z,2}}{2kD_{Z,1}}.$$
+   $$\Big|\widehat z_n-\tfrac{C_*}{4}\tfrac{n\kappa}{\kappa-n}\widehat z_{n-1}\Big|\le 0.049\,\Big|\tfrac{C_*}{4}\tfrac{n\kappa}{\kappa-n}\widehat z_{n-1}\Big|\ (n\ge n_0),\qquad C_*=\lim_{r\to r^*}\frac{D_{Z,2}}{2kD_{Z,1}}\approx-0.0029851.$$
    </div>
    <p>The proof has three parts.</p>
    <p><span class="tag t-n">this work</span><b>A finite base case at \(r=r^*\).</b> Working at exactly \(r=r^*\) is what makes this tractable: there \(k(r)\to\infty\), so the ratio law in the box above collapses to a \(\kappa\)-free limiting form, \(\widehat z_m\approx\tfrac{C_*}{4}m\widehat z_{m-1}\), and an infinite family of estimates — one for every \(\kappa>\kappa_0\) and every \(n<\kappa+2\) — reduces to finitely many checks at a single value of \(r\), which continuity then extends to every \(r\) close enough to \(r^*\). Precisely: fix \(\gamma=7/5\) and evaluate every coefficient at \(r=r^*(7/5)\). With \(\ell_0=1\), \(n_0=600\,000\), and \(c_*:=|C_*|\), there exist integers \(j_0,n_1,N\) with \(j_0\ge n_0\), \(N\ge1\), and \(n_1-N\ge\max\{2n_0+2,\,j_0+1\}\), for which:</p>
@@ -995,7 +999,7 @@ function drawEst(){if(!EST)return;const n0=EST.n0,n1=EST.n1;const idx=n=>n-n0;le
   const d1=EST.wzA.slice(0,wzN).map((v,i)=>[nw0+i,v]),d2=EST.wzB.slice(0,wzN).map((v,i)=>[nw0+i,Math.min(v,4.5)]);
   o={x:[0,1000],y:[0,4.6],xf:v=>Math.round(v).toString(),h:[{y:4,c:'var(--coral)'},{y:2,c:'var(--blue)'}],labels:[{x:0,y:4,t:' 4',c:'var(--coral)'},{x:0,y:2,t:' 2',c:'var(--blue)'}],series:[{d:d1,c:'var(--coral)',dots:true,w:1},{d:d2,c:'var(--blue)',dots:true,w:1}],xl:'n',yl:'|Wₙ/Zₙ₋₁| (coral), |Wₙ/Zₙ| (blue)'};
   $('estRead').innerHTML=`max |W<sub>n</sub>/Z<sub>n−1</sub>| = <b>${Math.max(...EST.wzA.slice(0,wzN)).toFixed(3)}</b> ≤ 4 · max |W<sub>n</sub>/Z<sub>n</sub>| = <b>${Math.max(...EST.wzB.slice(0,wzN)).toExponential(2)}</b> ≤ 2`;
-  $('estNote').innerHTML='This chart plots the two coupling ratios the induction needs under control, |W<sub>n</sub>/Z<sub>n−1</sub>| (coral) and |W<sub>n</sub>/Z<sub>n</sub>| (blue), for n = 1 to 1000. The dashed lines mark the bounds that close the induction: |W<sub>n</sub>/Z<sub>n−1</sub>| ≤ 4 and |W<sub>n</sub>/Z<sub>n</sub>| ≤ 2. This coupling estimate is the new ingredient needed for Euler — in Buckmaster–Chen the equation is scalar, but here W<sub>n</sub> feeds the Z-recurrence through N<sub>Z</sub> and D<sub>Z</sub>. The coral curve is the one-step-shifted bound used to close the induction; the blue curve is the tighter same-index bound, and it sits far below 2 throughout.'}
+  $('estNote').innerHTML='This chart plots the two coupling ratios the induction needs under control, |W<sub>n</sub>/Z<sub>n−1</sub>| (orange) and |W<sub>n</sub>/Z<sub>n</sub>| (blue), for n = 1 to 1000. The dashed lines mark the bounds that close the induction: |W<sub>n</sub>/Z<sub>n−1</sub>| ≤ 4 and |W<sub>n</sub>/Z<sub>n</sub>| ≤ 2. This coupling estimate is the new ingredient needed for Euler — in Buckmaster–Chen the equation is scalar, but here W<sub>n</sub> feeds the Z-recurrence through N<sub>Z</sub> and D<sub>Z</sub>. The orange curve is the one-step-shifted bound used to close the induction; the blue curve is the tighter same-index bound, and it sits far below 2 throughout.'}
  plot($('svgEst'),o)}
 
 function drawAll(){[drawZ,drawFull,drawDir,drawCoef,drawEst,()=>drawBreak(2),drawTrap,drawOutBar].forEach(f=>{try{f()}catch(e){console.error(e)}})}
