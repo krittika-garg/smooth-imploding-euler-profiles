@@ -293,31 +293,35 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   <div>
    <div class="fig panel" style="padding:0"><svg id="svgCoef" role="img" aria-label="Magnitude of Taylor coefficients against n"></svg></div>
    <div class="legend"><span><i class="sw" style="background:var(--coral)"></i>filled dot: coefficient &gt; 0</span><span>hollow dot: &lt; 0</span></div>
-   <p class="note">These are the actual stored coefficients for \(1\le n\le17\,500\): the sign of \(Z_n\) alternates at every step, and \(|Z_n/n!|\) grows steadily across the whole range — the same small-divisor effect above.</p>
+   <p class="note">The figure illustrates the growth of the Taylor coefficients for \(1\le n\le17\,500\). Even after division by \(n!\), the coefficients exhibit substantial growth. This motivates a further normalization using Catalan numbers, which allows us to exploit the convolution structure of the recurrence.</p>
   </div>
  </div>
 </div></section>
 
 <section class="band" id="catalan"><div class="wrap">
-  <h2>Why Catalan numbers</h2>
-  <p>The quadratic terms of the recurrence are convolutions \(\sum_j\binom{n}{j}Z_jZ_{n-j}\). The original argument controls them with binomial estimates. Following Buckmaster and Chen, we divide out the expected growth by Catalan numbers instead:</p>
+  <h2>Catalan normalization</h2>
+  <p>The recurrence relations involve quadratic convolution sums of the form \(\sum_j\binom{n}{j}Z_jZ_{n-j}\). To obtain sharper control of these sums, we adapt a normalization introduced by Buckmaster and Chen, exploiting the convolution identity satisfied by the Catalan numbers.</p>
   $$z_n=\frac{Z_n}{n!},\qquad \widehat z_n=\frac{z_n}{\mathcal C_n},\qquad \mathcal C_n=\frac{1}{n+1}\binom{2n}{n}.$$
-  <p>The binomial weights then cancel exactly, since \(\binom{n}{j}\,j!\,(n-j)!=n!\):</p>
-  <div class="box">$$\sum_{j}\binom{n}{j}|Z_jZ_{n-j}| = n!\sum_j \mathcal C_j\mathcal C_{n-j}\,|\widehat z_j\widehat z_{n-j}|.$$</div>
-  <p>By the Catalan convolution identity \(\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}=\mathcal C_{n+1}\), together with \(3\mathcal C_n\le\mathcal C_{n+1}<4\mathcal C_n\) for \(n\ge4\), the weights \(\mathcal C_j\mathcal C_{n-j}\) themselves already sum to essentially \(\mathcal C_{n+1}\) — that's the main piece of combinatorics the induction relies on. It remains to control how large the normalised terms \(\widehat z_j\widehat z_{n-j}\) can be across the convolution, which we prove next.</p>
+  <p>The Catalan numbers satisfy the convolution identity \(\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}=\mathcal C_{n+1}\). Moreover, \(\dfrac{\mathcal C_{n+1}}{\mathcal C_n}=\dfrac{2(2n+1)}{n+2}\), so that \(3\mathcal C_n\le\mathcal C_{n+1}<4\mathcal C_n\) for \(n\ge4\). Consequently,</p>
+  <div class="box">$$\sum_{j=0}^n\binom nj|Z_jZ_{n-j}|\le n!\,\mathcal C_{n+1}\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|\le4n!\,\mathcal C_n\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|.$$</div>
+  <p>The Catalan weights thus provide direct control of the combinatorial part of the convolution. The remaining task is to establish suitable bounds on products of the normalized coefficients. We develop these bounds through a combination of rigorous interval arithmetic and induction in the following section.</p>
 </div></section>
 
 <section class="band" id="estimates"><div class="wrap">
  <h2>Estimates on normalized Taylor coefficients</h2>
  <div class="grid2">
   <div>
+   <p>Our goal is to establish an approximate recurrence for the normalized coefficients \(\widehat z_n\). To control the remaining terms in the recurrence, we also need bounds on the products of the normalized coefficients and on the coupling between the \(W\) and \(Z\) coefficients. These estimates are established simultaneously by induction.</p>
    <p><strong>The main lemma:</strong> there is \(\kappa_0\) such that for \(k=\kappa>\kappa_0\), \(\kappa\notin\mathbb Z\), and indices \(n<\kappa+2\), the following hold:</p>
    <div class="box">
    $$|W_j|\le 4|Z_{j-1}|\ (1\le j),\qquad |\widehat z_j\widehat z_{n-j}|\le 49\,|\widehat z_n|\ (0\le j\le n),\qquad |\widehat z_{n-1}|<|\widehat z_n|\ (n\ge n_0),$$
    $$\Big|\widehat z_n-\tfrac{C_*}{4}\tfrac{n\kappa}{\kappa-n}\widehat z_{n-1}\Big|\le 0.049\,\Big|\tfrac{C_*}{4}\tfrac{n\kappa}{\kappa-n}\widehat z_{n-1}\Big|\ (n\ge n_0),\qquad C_*=\lim_{r\to r^*}\frac{D_{Z,2}}{2kD_{Z,1}}\approx-0.0029851.$$
    </div>
+   <p>The last estimate identifies the leading-order behavior of the normalized coefficients, while the preceding estimates provide the control needed to bound the remaining terms in the recurrence.</p>
    <p>The proof has three parts.</p>
-   <p><span class="tag t-n">this work</span><b>A finite base case at \(r=r^*\).</b> At \(r=r^*\), \(k(r)\to\infty\), so the ratio law in the box above collapses to a \(\kappa\)-free limiting form, \(\widehat z_m\approx\tfrac{C_*}{4}m\widehat z_{m-1}\). This reduces the infinite family of estimates — one for every \(\kappa>\kappa_0\) and every \(n<\kappa+2\) — to a finite verification at this single value of \(r\), which continuity then extends to every \(r\) sufficiently close to \(r^*\).</p>
+   <p><span class="tag t-n">this work</span><b>A finite base case at \(r=r^*\).</b> As \(r\to r^*\), we have \(\kappa\to\infty\), and for each fixed \(m\), the approximate recurrence reduces to the limiting form</p>
+   <div class="box">$$\widehat z_m\approx\tfrac{C_*}{4}m\widehat z_{m-1}.$$</div>
+   <p>This allows us to verify the base case at a single parameter value, \(r=r^*\). Since the base case involves only finitely many coefficients, continuity extends the strict estimates to all \(r\) sufficiently close to \(r^*\). The estimates for higher-order coefficients are then established inductively.</p>
   <p>Precisely: fix \(\gamma=7/5\) and evaluate every coefficient at \(r=r^*(7/5)\). With \(\ell_0=1\), \(n_0=600\,000\), and \(c_*:=|C_*|\), there exist integers \(j_0,n_1,N\) with \(j_0\ge n_0\), \(N\ge1\), and \(n_1-N\ge\max\{2n_0+2,\,j_0+1\}\), for which:</p>
    <div class="box">
    (a) With \(\overline C_1:=49\): \(|\widehat z_j\widehat z_{n-j}|\le\overline C_1|\widehat z_n|\) for every \(0\le n\le n_1\). The \(W\)/\(Z\) coupling bound \(|W_i|\le2|Z_i|\) holds for every \(1\le j\le n_1\). The monotonicity \(|\widehat z_{n-1}|<|\widehat z_n|\) and the limiting ratio law \(\widehat z_m\approx\tfrac{C_*}{4}m\widehat z_{m-1}\) hold for every \(n_0\le n\le n_1\). Moreover \(\overline C_1>\max\{1,|\widehat z_0|\}\).<br><br>
@@ -327,11 +331,13 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    $$\left(\frac1{j_0+\ell_0}\right)^{\ell_0}\frac1{M_1}\frac{(9/5)^{j_0}}{3j_0^{1/2}}>1.$$
    </div>
    <p>Part (a) alone is the base case the main induction above needs. Parts (b) and (c) are extra: they separately supply the base case for the product-comparison lemma below.</p>
-   <p><b>Proof of finite base case.</b> Everything here is checked by rigorous interval arithmetic at \(r=r^*\). We fix \(\ell_0=1\) and choose \(n_0\) large enough that the monotonicity and the limiting ratio law start holding; we then choose \(j_0\) large enough that (c) starts holding; with \(j_0,\ell_0\) fixed, (b) then holds for any \(n_1-N\) past a threshold depending only on \(j_0,\ell_0\), so we take \(N\) large enough and \(n_1\) large enough past that. In practice \(n_0=600\,000\) is far larger than the lemma actually needs — it's set that large only to simplify the induction proving the main lemma.</p>
+   <p><b>Proof of finite base case.</b> Everything here is checked by rigorous interval arithmetic at \(r=r^*\). We fix \(\ell_0=1\) and choose \(n_0\) large enough that the monotonicity and the limiting ratio law start holding; we then choose \(j_0\) large enough that (c) starts holding; with \(j_0,\ell_0\) fixed, (b) then holds for any \(n_1-N\) past a threshold depending only on \(j_0,\ell_0\), so we take \(N\) large enough and \(n_1\) large enough past that. In practice \(n_0=600\,000\) is far larger than the lemma actually needs — it's set that large only to simplify the induction proving the main lemma.<span style="float:right">∎</span></p>
+   <p>To close the induction, we need sharper control of the individual products appearing in the convolution sums. Following Buckmaster and Chen, we establish a product comparison estimate that captures the decay of these products away from the endpoints of the convolution.</p>
    <p><span class="tag t-a">adapted</span><b>A product comparison</b>, from Buckmaster and Chen:</p>
    <div class="box">$$|\widehat z_{j+\ell-1}\widehat z_{m-j}|\le\max\{|\widehat z_\ell|,1\}\,|\widehat z_{m-1}|\,2^{-\min\{j-1,\,m-j-\ell\}}.$$</div>
-   <p>The proof compares the two endpoints of each product: a lower bound on \(|\widehat z_{m-1}/\widehat z_{m-j}|\), obtained by telescoping the ratio law across the \(j-1\) steps between them, against an upper bound on \(|\widehat z_{j+\ell-1}|/\max\{|\widehat z_\ell|,1\}\). For the latter, we have two cases depending on \(j\). For \(j\le j_0\) the upper bound comes directly from the finite base case above — exactly the inequality checked there for this range of \(j\) and \(\ell\). For \(j>j_0\) we instead iterate the ratio law itself, starting from \(\widehat z_{n_0}\) with the constant \(M_1\); condition (c) above makes the result still exceed \(2^{j-1}\). Thus, the result decays like \(2^{-j}\), the same shape as the Catalan convolution weights two sections back: it is why only the endpoint terms of every convolution sum in the recurrence actually matter.</p>
-   <p><span class="tag t-n">this work</span><b>A same-index coupling bound.</b> Closing the induction also needs a direct comparison between \(W_i\) and \(Z_i\) at the <i>same</i> index, in addition to the one-step-shifted bound above. Assuming the inductive hypothesis up to \(n-1\),</p>
+   <p>The proof compares the two endpoints of each product: a lower bound on \(|\widehat z_{m-1}/\widehat z_{m-j}|\), obtained by telescoping the ratio law across the \(j-1\) steps between them, against an upper bound on \(|\widehat z_{j+\ell-1}|/\max\{|\widehat z_\ell|,1\}\). For the latter, we have two cases depending on \(j\). For \(j\le j_0\) the upper bound comes directly from the finite base case above — exactly the inequality checked there for this range of \(j\) and \(\ell\). For \(j>j_0\) we instead iterate the ratio law itself, starting from \(\widehat z_{n_0}\) with the constant \(M_1\); condition (c) above makes the result still exceed \(2^{j-1}\).<span style="float:right">∎</span></p>
+   <p>The exponential decay in the distance from the endpoints, combined with the Catalan convolution identity, allows us to control the convolution sums arising in the recurrence.</p>
+   <p><span class="tag t-n">this work</span><b>Comparison of \(W_i\) and \(Z_i\).</b> Closing the induction also needs a direct comparison between \(W_i\) and \(Z_i\) at the <i>same</i> index, in addition to the one-step-shifted bound above. Assuming the inductive hypothesis up to \(n-1\),</p>
    <div class="box">$$|W_i|\le2|Z_i|,\qquad i\le n-1.$$</div>
    <p><b>Proof.</b> For \(i\le n_0\) this is checked directly by interval arithmetic. For \(n_0&lt;i\le n-1\), the \(W\)/\(Z\) coupling bound and the ratio law give</p>
    <div class="box">$$\left|\frac{W_i}{Z_i}\right|\le4\left|\frac{Z_{i-1}}{Z_i}\right|=4\frac{\mathcal C_{i-1}}{i\,\mathcal C_i}\left|\frac{\widehat z_{i-1}}{\widehat z_i}\right|\le4\frac{\mathcal C_{i-1}}{i\,\mathcal C_i}\left|\frac{4(\kappa-i)}{C_*i\kappa(1-\widehat\delta)}\right|=16\,\frac{i+1}{4i-2}\left|\frac{1}{C_*i^2(1-\widehat\delta)}\right|\le2.$$</div>
@@ -351,6 +357,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    <p><span class="tag t-o">BCGS</span><b>Closing the induction for the product estimate.</b> It remains to show \(|\widehat z_j\widehat z_{n-j}|\le\overline C_1|\widehat z_n|\) at index \(n\); by symmetry take \(j\le n/2\).</p>
    <button class="proof-btn" type="button" aria-expanded="false" data-target="proofProd">Show proof</button>
    <div id="proofProd" class="proofbody" hidden><p><b>Proof.</b> Writing \(q_i=|\widehat z_i/\widehat z_{i-1}|\), the ratio law bounds \(q_i\) above and below by a multiple of \(i\kappa/|\kappa-i|\). For \(3\le j\le n/2\), the product-comparison lemma already gives \(|\widehat z_j\widehat z_{n-j-1}|\le M\,2^{-(j-1)}|\widehat z_{n-1}|\) with \(M=\max\{|\widehat z_1|,1\}\le\overline C_1\); dividing by \(|\widehat z_n|=q_n|\widehat z_{n-1}|\) and bounding \(q_{n-j}/q_n\) by a fixed constant (valid since \(n-j\ge n/2\ge n_0\) and \(n<\kappa+2\)) absorbs the \(2^{-(j-1)}\) decay and lands comfortably under \(\overline C_1\). For \(j=1,2\), the ratio law applied directly instead gives \(|\widehat z_1\widehat z_{n-1}|/|\widehat z_n|\le|\widehat z_1|/(an)\) and \(|\widehat z_2\widehat z_{n-2}|/|\widehat z_n|\le|\widehat z_2|/(a^2n(n-1))\), where \(a=(1-\widehat\delta)|C_*|/4\); both shrink below \(\overline C_1\) once \(n\) is large, since \(\widehat z_1,\widehat z_2\) stay bounded as \(r\to r^*\). The case \(j=0\) is immediate from \(|\widehat z_0|\le\overline C_1\). Together these close the induction for \(n\ge n_1\); the finite verification above already covers \(n\le n_1\).</p></div>
+   <p>This completes the induction and establishes all the estimates in the main lemma. We next translate these bounds on the normalized coefficients into estimates on the original Taylor coefficients \(Z_n\), which will be used in the construction of the near barrier.</p>
   </div>
   <div>
    <div class="tabs" role="group" aria-label="Which estimate">
@@ -366,10 +373,11 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    <div id="boundsPanel" hidden>
     <div class="fig panel" style="padding:0;min-height:300px"><svg id="svgZr" role="img" aria-label="Normalised coefficients with the lower and upper bounds from the lemma"></svg></div>
     <div class="legend"><span><i class="sw" style="background:var(--blue)"></i>upper \((1+\widehat\delta)\tfrac{C_*}{4}\,n\,\widehat z_{n-1}\)</span><span><i class="sw" style="background:var(--coral)"></i>\(\widehat z_n\)</span><span><i class="sw" style="background:var(--aqua)"></i>lower \((1-\widehat\delta)\tfrac{C_*}{4}\,n\,\widehat z_{n-1}\)</span></div>
-    <p class="note">These are the computed coefficients for \(10\,000\le n\le17\,000\), normalised as \(\widehat z_n=Z_n/(n!\,\mathcal C_n)\). By the ratio law for these coefficients, in its limiting form \(\kappa\to\infty\), each one lies between \((1\mp\widehat\delta)\tfrac{C_*}{4}\,n\,\widehat z_{n-1}\), \(\widehat\delta=0.049\). They lie within 0.02 orders of magnitude of each other while \(|\widehat z_n|\) climbs about 7,000 orders, so the chart above overlaps them — the chart below opens that gap, showing each bound as a percentage distance from \(\widehat z_n\). The comparison uses the \(\kappa\to\infty\) form of the ratio estimate for coefficients.</p>
-    <h3 style="margin-top:14px">Magnified: the gap on each side of \(\widehat z_n\)</h3>
+    <p class="note">The figure compares the computed normalized Taylor coefficients for \(10\,000\le n\le17\,000\) with the bounds predicted by the approximate recurrence in the limit \(r\to r^*\). Displayed in absolute values:</p>
+    <div class="box">$$(1-\widehat\delta)\frac{|C_*|n}4\,|\widehat z_{n-1}|\le|\widehat z_n|\le(1+\widehat\delta)\frac{|C_*|n}4\,|\widehat z_{n-1}|.$$</div>
+    <p class="note">The three curves are nearly indistinguishable on the logarithmic scale because the normalized coefficients grow by several thousand orders of magnitude over the displayed range. The following figure magnifies the relative differences between the computed coefficients and their theoretical bounds.</p>
+    <h3 style="margin-top:14px">Relative error in the approximate recurrence</h3>
     <div class="fig panel" style="padding:0;min-height:260px"><svg id="svgZl" role="img" aria-label="Upper and lower bounds as a percentage distance from the coefficient"></svg></div>
-    <p class="note" id="zNote"></p>
    </div>
   </div>
  </div>
@@ -377,22 +385,29 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 
 <section class="band" id="corollaries"><div class="wrap">
  <div>
-  <h2>Back to \(Z_n\) itself</h2>
-  <p>The lemma is stated for the normalised \(\widehat z_n\). Undoing the Catalan rescaling, using \(Z_m=m!\,\mathcal C_m\widehat z_m\) and \(\mathcal C_m/\mathcal C_{m-1}\to4\), recovers a ratio law for the original coefficients directly, with a slightly larger constant \(\delta=0.05\) absorbing the \(\mathcal C_m/\mathcal C_{m-1}\to4\) error:</p>
+  <h2>Estimates on the original Taylor coefficients</h2>
+  <p>Having established the inductive estimates for the normalized Taylor coefficients, we now translate them into bounds on the original coefficients \(Z_n\). These bounds will be used to control the higher-order terms in the construction of the near barrier.</p>
+  <p>Using \(Z_n=n!\,\mathcal C_n\widehat z_n\) and the fact that \(\mathcal C_n/\mathcal C_{n-1}\to4\) as \(n\to\infty\), we recover the following estimate for the original Taylor coefficients, with a slightly larger relative error \(\delta=0.05\):</p>
   <div class="box">$$\Big|Z_n-C_*\frac{n^2k}{k-n}Z_{n-1}\Big|\le\delta\Big|C_*\frac{n^2k}{k-n}Z_{n-1}\Big|,\qquad \delta=0.05.$$</div>
-  <p><span class="tag t-a">recovered</span>This is exactly the consecutive-coefficient estimate used by Buckmaster, Cao-Labora and Gómez-Serrano — here obtained through the Catalan normalisation instead of their binomial estimates. Iterating it from \(n_0\) up to \(n\) turns it into an explicit two-sided bound on \(|Z_n|/n!\) itself, for \(n\) odd and sufficiently large, \(r\in(r_n,r_{n+1})\):</p>
+  <p><span class="tag t-a">recovered</span>We thus recover the consecutive-coefficient estimate of Buckmaster, Cao-Labora, and Gómez-Serrano through our Catalan normalization. For sufficiently large odd integers \(n\) and \(r\in(r_n,r_{n+1})\), iterating this estimate yields the following two-sided bound:</p>
   <div class="box">$$\frac{k^n}{k-n}\,|C_*|^n\ \lesssim\ \frac{Z_n}{n!}\ \lesssim\ \frac{n\,k^n}{k-n}\,|C_*|^n\left(\frac{1.05}{0.95}\right)^n.$$</div>
-  <p>In particular \(\big(|Z_n|/n!\cdot(k-n)\big)^{1/n}\approx n\), matching the growth rate the small divisor predicts.</p>
-  <p>Since \(C_*<0\), iterating also fixes the <em>sign</em> of \(Z_n\): it alternates with \(n\), positive exactly at odd \(n\) once \(n\) is past the point where the interval-arithmetic base case takes over. That is the same alternation checked numerically for small \(n\) earlier.</p>
-  <h3>The one comparison the barrier needs</h3>
-  <p>The near-field barrier is built from the degree-\(n\) Taylor polynomial, so its validity depends on where the <em>true</em> profile sits relative to it at the first omitted order. Comparing the omitted coefficient \(Z_{n+1}\) against the tangent direction \((W_1,Z_1)\) at \(P_s\) gives</p>
-  <div class="box">$$Z_{n+1}-\frac{Z_1}{W_1}W_{n+1}<0 \quad\Longleftrightarrow\quad W_1Z_{n+1}-Z_1W_{n+1}<0,\qquad r\in(r_n,r_{n+1}).$$</div>
-  <p><span class="tag t-o">BCGS</span>This is the inequality the next section calls on to say the profile starts on the correct side of the near barrier. Everything above — the ratio law, its sign, and this last comparison — is the coefficient control the barrier argument assumes; the next section is where it gets used.</p>
+  <p>In particular, the estimate gives the growth rate</p>
+  <div class="box">$$\left(\frac{|Z_n|}{n!}(k-n)\right)^{1/n}\asymp n.$$</div>
+  <p>Furthermore, since \(C_*<0\) and \(\delta<1\), the consecutive-coefficient estimate determines the relative signs of successive coefficients. Together with the finite verification, this gives \(Z_n>0\) and \(Z_{n+1}<0\) for sufficiently large odd integers \(n\) when \(r\in(r_n,r_{n+1})\).</p>
+  <h3>Comparison with the near barrier</h3>
+  <p>The near barrier is constructed by truncating the Taylor expansion at degree \(n\). Since the smooth profile and the near barrier agree through order \(n\), their relative position near \(P_s\) is determined by the first omitted term. Thus, determining the sign of the expression in parentheses below tells us on which side of the near barrier the smooth profile initially lies.</p>
+  <div class="box">$$\frac{\xi^{n+1}}{(n+1)!}\Big(Z_{n+1}-\frac{Z_1}{W_1}W_{n+1}\Big).$$</div>
+  <p>Combining the coupling bound with the consecutive-coefficient estimate, we obtain</p>
+  <div class="box">$$\frac{|W_{n+1}|}{|Z_{n+1}|}\le\frac{4|k-n-1|}{(1-\delta)|C_*|(n+1)^2k}=O(n^{-3}).$$</div>
+  <p>Since \(Z_1/W_1\) remains bounded as \(r\to r^*\), the contribution from \(W_{n+1}\) is negligible for sufficiently large \(n\). Consequently, the sign of</p>
+  <div class="box">$$Z_{n+1}-\frac{Z_1}{W_1}W_{n+1}$$</div>
+  <p>is determined by the sign of \(Z_{n+1}\), and hence is negative. This establishes the relative position of the smooth profile and the near barrier near \(P_s\), as required for the barrier construction in the following section.</p>
  </div>
 </div></section>
 
 <section class="band" id="barriers"><div class="wrap">
- <h2>Trapping the profile between two barriers</h2>
+ <h2>Barrier construction and global extension</h2>
+ <p>Having established the required Taylor coefficient estimates, we now turn to the geometric construction of Buckmaster, Cao-Labora, and Gómez-Serrano. Our objective is to extend the local smooth solution near the sonic point \(P_s\) to the far-field state \(P_\infty\) using barriers in the \((W,Z)\) phase plane.</p>
  <p><span class="tag t-o">BCGS</span>The geometric strategy is Buckmaster–Cao-Labora–Gómez-Serrano's. A near barrier, obtained by truncating the Taylor expansion at \(P_s\), controls the trajectory as it leaves \(P_s\); a far barrier carries it the rest of the way to \(P_\infty\); the two meet in between. Three things need proving: the profile starts on the required side of each barrier, the vector field crosses each barrier in the direction that keeps the profile trapped, and the two barriers actually intersect while both of these hold. Our coefficient estimates feed the first point and the near-barrier half of the second — everything about the far barrier below is checked once in closed form at \(r=r^*\), then carried to every \(r\) nearby by continuity.</p>
  <p>The <b>far barrier</b> is a cubic that matches the profile to second order at \(P_s\) and ends at \(P_\infty\):</p>
  $$b^{\rm fl}(t)=P_s+v_1t+\tfrac{v_2}{2}t^2-\big(P_s+v_1+\tfrac{v_2}{2}\big)t^3,\quad t\in[0,1].$$
@@ -971,8 +986,7 @@ function drawZ(){if(!ZD)return;const {R,rel,lz}=ZD,n0=ZD.n0,N=R.length;const ste
   series:[{d:pup,c:'var(--blue)',w:2.5},{d:plo,c:'var(--aqua)',w:2.5},{d:eu,c:'var(--coral)',w:0.8,dash:'2 2'},{d:ed,c:'var(--coral)',w:0.8,dash:'2 2'}],
   labels:[{x:n0+N-1,y:((1+0.049)/R[N-1]-1)*100,t:'upper bound',a:'end',c:'var(--blue)'},{x:n0+N-1,y:((1-0.049)/R[N-1]-1)*100,t:'lower bound',a:'end',c:'var(--aqua)'},{x:n0+N-1,y:0,t:'ẑₙ',a:'end',c:'var(--coral)'}],
   xl:'n',yl:'distance from ẑₙ, % of |ẑₙ|',xf:v=>Math.round(v).toString(),yf:v=>(v>0?'+':'')+v+'%'});
- let bad=0;R.forEach(v=>{if(Math.abs(v-1)>0.049)bad++});
- $('zNote').innerHTML=`All ${N.toLocaleString()} indices satisfy lower ≤ |ẑ<sub>n</sub>| ≤ upper (${bad} violations). The gap to the upper bound grows from ${(((1.049)/R[0]-1)*100).toFixed(2)}% at n = ${n0.toLocaleString()} to ${(((1.049)/R[N-1]-1)*100).toFixed(2)}% at n = ${(n0+N-1).toLocaleString()}, because ẑ<sub>n</sub>/((C*/4) n ẑ<sub>n−1</sub>) − 1 decays roughly like 445/n. C<sub>*</sub> = ${ZD.Cs} is the limit of D<sub>Z,2</sub>/(2kD<sub>Z,1</sub>) as r → r*, computed to 20 digits. The comparison uses the κ → ∞ form of the ratio estimate for coefficients, which assumes the data are the r = r* coefficients; any constant normalisation of Z<sub>i</sub> cancels. The thin dashed lines show the uncertainty from the file's interval radii, at most ${(Math.max(...rel)*100).toFixed(2)}%. The jitter near n = 17,000 comes from the stored values carrying only about four significant digits there.`}
+}
 /* ===== state ===== */
 let K=11.5,raf=0;
 const $=id=>document.getElementById(id);
@@ -1000,7 +1014,7 @@ function drawEst(){if(!EST)return;const n0=EST.n0,n1=EST.n1;const idx=n=>n-n0;le
   const d1=EST.wzA.slice(0,wzN).map((v,i)=>[nw0+i,v]),d2=EST.wzB.slice(0,wzN).map((v,i)=>[nw0+i,Math.min(v,4.5)]);
   o={x:[0,1000],y:[0,4.6],xf:v=>Math.round(v).toString(),h:[{y:4,c:'var(--coral)'},{y:2,c:'var(--blue)'}],labels:[{x:0,y:4,t:' 4',c:'var(--coral)'},{x:0,y:2,t:' 2',c:'var(--blue)'}],series:[{d:d1,c:'var(--coral)',dots:true,w:1},{d:d2,c:'var(--blue)',dots:true,w:1}],xl:'n',yl:'|Wₙ/Zₙ₋₁| (coral), |Wₙ/Zₙ| (blue)'};
   $('estRead').innerHTML=`max |W<sub>n</sub>/Z<sub>n−1</sub>| = <b>${Math.max(...EST.wzA.slice(0,wzN)).toFixed(3)}</b> ≤ 4 · max |W<sub>n</sub>/Z<sub>n</sub>| = <b>${Math.max(...EST.wzB.slice(0,wzN)).toExponential(2)}</b> ≤ 2`;
-  $('estNote').innerHTML='This chart plots the two coupling ratios the induction needs under control, |W<sub>n</sub>/Z<sub>n−1</sub>| (orange) and |W<sub>n</sub>/Z<sub>n</sub>| (blue), for n = 1 to 1000. The dashed lines mark the bounds that close the induction: |W<sub>n</sub>/Z<sub>n−1</sub>| ≤ 4 and |W<sub>n</sub>/Z<sub>n</sub>| ≤ 2. This coupling estimate is the new ingredient needed for Euler — in Buckmaster–Chen the equation is scalar, but here W<sub>n</sub> feeds the Z-recurrence through N<sub>Z</sub> and D<sub>Z</sub>. The orange curve is the one-step-shifted bound used to close the induction; the blue curve is the tighter same-index bound, and it sits far below 2 throughout.'}
+  $('estNote').innerHTML='This chart plots the two coupling ratios the induction needs under control, |W<sub>n</sub>/Z<sub>n−1</sub>| (orange) and |W<sub>n</sub>/Z<sub>n</sub>| (blue), for n = 1 to 1000. The dashed lines mark the bounds that close the induction: |W<sub>n</sub>/Z<sub>n−1</sub>| ≤ 4 and |W<sub>n</sub>/Z<sub>n</sub>| ≤ 2. This coupling estimate is the new ingredient needed for Euler — in Buckmaster–Chen the equation is scalar, but here W<sub>n</sub> feeds the Z-recurrence through N<sub>Z</sub> and D<sub>Z</sub>.'}
  plot($('svgEst'),o)}
 
 function drawAll(){[drawZ,drawFull,drawDir,drawCoef,drawEst,()=>drawBreak(2),drawTrap,drawOutBar].forEach(f=>{try{f()}catch(e){console.error(e)}})}
