@@ -396,14 +396,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   <p>In particular, the estimate gives the growth rate</p>
   <div class="box">$$\left(\frac{|Z_n|}{n!}(k-n)\right)^{1/n}\asymp n.$$</div>
   <p>Furthermore, since \(C_*<0\) and \(\delta<1\), the consecutive-coefficient estimate determines the relative signs of successive coefficients. Together with the finite verification, this gives \(Z_n>0\) and \(Z_{n+1}<0\) for sufficiently large odd integers \(n\) when \(r\in(r_n,r_{n+1})\).</p>
-  <h3>Comparison with the near barrier</h3>
-  <p>The near barrier is constructed by truncating the Taylor expansion at degree \(n\). Since the smooth profile and the near barrier agree through order \(n\), their relative position near \(P_s\) is determined by the first omitted term. Thus, determining the sign of the expression in parentheses below tells us on which side of the near barrier the smooth profile initially lies.</p>
-  <div class="box">$$\frac{\xi^{n+1}}{(n+1)!}\Big(Z_{n+1}-\frac{Z_1}{W_1}W_{n+1}\Big).$$</div>
-  <p>Combining the coupling bound with the consecutive-coefficient estimate, we obtain</p>
-  <div class="box">$$\frac{|W_{n+1}|}{|Z_{n+1}|}\le\frac{4|k-n-1|}{(1-\delta)|C_*|(n+1)^2k}=O(n^{-3}).$$</div>
-  <p>Since \(Z_1/W_1\) remains bounded as \(r\to r^*\), the contribution from \(W_{n+1}\) is negligible for sufficiently large \(n\). Consequently, the sign of</p>
-  <div class="box">$$Z_{n+1}-\frac{Z_1}{W_1}W_{n+1}$$</div>
-  <p>is determined by the sign of \(Z_{n+1}\), and hence is negative. This establishes the relative position of the smooth profile and the near barrier near \(P_s\), as required for the barrier construction in the following section.</p>
  </div>
 </div></section>
 
@@ -485,7 +477,11 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <div class="box">The smooth solution \((W,Z)\) agrees with the near barrier \(b_n^{\rm nl}\) to order \(n\) at \(P_s\), and lies above it just after: for the same value of \(W\), its \(Z\)-coordinate is the larger one.</div>
  <p><b>Proof.</b> Since the smooth solution and the near barrier agree up to order \(n\), the first term where they differ is \(\tfrac{t^{n+1}}{(n+1)!}(W_{n+1},Z_{n+1})+O(t^{n+2})\). Its component normal to the common tangent \((W_1,Z_1)\) at \(P_s\) has sign \(-(W_1,Z_1)\wedge\tfrac{t^{n+1}}{(n+1)!}(W_{n+1},Z_{n+1})\) — positive meaning the solution sits above the tangent line there, negative meaning below — so it suffices to show</p>
  <div class="box">$$W_1Z_{n+1}-Z_1W_{n+1}<0.$$</div>
- <p>This is exactly the comparison proved two sections back, using the coefficient estimates from the main lemma: \(W_1<0\), \(Z_1>0\), and the sign of \(Z_{n+1}\) (odd \(n+1\) once past the base case) fix it.</p>
+ <p>Combining the coupling bound with the consecutive-coefficient estimate, we obtain</p>
+ <div class="box">$$\frac{|W_{n+1}|}{|Z_{n+1}|}\le\frac{4|k-n-1|}{(1-\delta)|C_*|(n+1)^2k}=O(n^{-3}).$$</div>
+ <p>Since \(Z_1/W_1\) remains bounded as \(r\to r^*\), the contribution from \(W_{n+1}\) is negligible for sufficiently large \(n\). Consequently, the sign of</p>
+ <div class="box">$$Z_{n+1}-\frac{Z_1}{W_1}W_{n+1}$$</div>
+ <p>is determined by the sign of \(Z_{n+1}\), and hence is negative.</p>
 
  <h3 style="margin-top:28px">Why the near barrier holds on \((0,s_{\rm val})\)</h3>
  <p>Unlike the far barrier, the near barrier is a polynomial of degree \(n\), where \(n\) becomes arbitrarily large as \(k\to\infty\). Establishing its validity therefore requires estimates that hold uniformly for sufficiently large \(n\). The barrier polynomial \(P_n^{\rm nl}\) has degree at most \(4n-1\), and each of its Taylor coefficients at \(s=0\) involves a convolution sum over quadruples of indices with a prescribed total. To control these sums, we introduce the discrepancy function \(\ell(i)=\min\{i,n-i\}\), which measures the distance of an index from the endpoints \(0\) and \(n\). Contributions with sufficiently large discrepancy are suppressed by a factor of \(n^{-10}\) or smaller, allowing us to focus on terms involving indices close to the endpoints. Introducing the modified binomial weights</p>
@@ -517,9 +513,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <div class="grid2">
   <div>
    <p>We now construct a trapping region \(\mathcal T\) using the near and far barriers. Starting at \(P_s\), its lower boundary follows the near barrier up to the intersection point, then the far barrier up to its first intersection with the sonic locus \(D_Z=0\). Between the two intersections of the far barrier with \(D_Z=0\), the boundary follows the sonic locus itself. Beyond the second intersection, it follows the far barrier to \(P_\infty\). The region is enclosed by the diagonal \(W=Z\) and the line \(W=W_0\), as illustrated in the figure below.</p>
-   <p>Since \(D_W\) is affine and strictly positive along the boundary of \(\mathcal T\), it remains positive throughout the region. In particular, along the segment of the sonic locus, we have</p>
-   $$D_W=D_W-D_Z=\alpha(W-Z)>0.$$
-   <p>A similar argument establishes positivity of \(D_Z\) in the interior of \(\mathcal T\). The comparison with the near barrier established earlier ensures that the smooth profile initially lies inside \(\mathcal T\). The validity of the barriers, together with the direction of the vector field along the remaining boundary segments, prevents the trajectory from leaving the region.</p>
+   <p>Since \(D_W\) is affine and strictly positive along the boundary of \(\mathcal T\), it remains positive throughout the region. A similar argument establishes positivity of \(D_Z\) in the interior of \(\mathcal T\). The comparison with the near barrier established earlier ensures that the smooth profile initially lies inside \(\mathcal T\). The validity of the barriers, together with the direction of the vector field along the remaining boundary segments, prevents the trajectory from leaving the region.</p>
    <p>It remains to establish convergence to \(P_\infty\). We examine the possible limiting equilibria of the trajectory within \(\mathcal T\). Besides \(P_\infty=(0,0)\), the underlying ODE admits three other equilibria, which can be excluded either by direct computation or by their location outside \(\mathcal T\). Furthermore, convergence back to \(P_s\) is impossible: since \(W_1<0\), continuity implies that \(W'\) is strictly negative in a neighborhood of \(P_s\), preventing the trajectory from approaching \(P_s\) as \(\xi\to\infty\).</p>
    <p>Consequently, once convergence to an equilibrium is established, the only possible limit is \(P_\infty\). This completes the continuation of the smooth profile from \(P_s\) to \(P_\infty\).</p>
   </div>
