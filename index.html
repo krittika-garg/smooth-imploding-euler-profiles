@@ -244,10 +244,12 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   </div>
   <p>For each integer \(j>1\), define \(r_j\) by \(k(r_j)=j\).</p>
   <p>We construct a local profile by Taylor-expanding the solution at \(P_s\). The coefficients of the \(n\)-th term of this expansion are given recursively in terms of the lower-order ones; in particular, the equation for \(Z_n\) carries a factor \(n-k(r)\) in its denominator, which is exactly why careful coefficient estimates are needed whenever \(r\) sits close to one of the values \(r_n\).</p>
-  <h3>From \(P_s\) to \(P_\infty\): two barriers</h3>
+  <h3>From \(P_s\) to \(P_\infty\): the barrier construction</h3>
   <div class="grid2">
    <div>
-    <p>A <b>near barrier</b> (the truncated Taylor polynomial) controls the profile close to \(P_s\); a <b>far barrier</b> (a cubic) controls it on the way out to \(P_\infty\). Once the two barriers meet and the vector field crosses each of them in the right direction, the profile is trapped between them and can only converge to \(P_\infty\). These two barriers only need to stop the profile from crossing them from below; bounding it from above is easier, and simpler curves are enough for that half. Near \(P_s\) the near barrier looks almost identical to the solution itself — it's built from the same truncated Taylor data — but the true profile actually lies just above it, which is exactly why it can be used as a barrier from below. The field there is nearly tangent to the curve, but it still points inward.</p>
+    <p>The continuation of the smooth profile from \(P_s\) to \(P_\infty\) relies on two barriers: a near barrier, obtained by truncating the Taylor expansion at \(P_s\), and a far barrier, given by a cubic polynomial. Together, these barriers form the lower boundary of a trapping region, while simpler curves provide the upper boundary.</p>
+    <p>Since the near barrier agrees with the smooth profile through order \(n\), the two curves are nearly indistinguishable in a neighborhood of \(P_s\). However, the Taylor coefficient estimates ensure that the profile initially lies above the near barrier. Although the vector field is nearly tangent to the barrier in this neighborhood, it points into the trapping region, preventing the profile from crossing the barrier from above.</p>
+    <p>Once the two barriers intersect within their intervals of validity, they can be combined to construct a trapping region that allows the profile to be continued toward \(P_\infty\).</p>
    </div>
    <div>
     <div class="fig tall plate"><canvas id="cvOutBar" role="img" aria-label="Near and far barriers with the vector field and the true profile trapped between them"></canvas></div>
@@ -407,18 +409,28 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 
 <section class="band" id="barriers"><div class="wrap">
  <h2>Barrier construction and global extension</h2>
- <p>Having established the required Taylor coefficient estimates, we now turn to the geometric construction of Buckmaster, Cao-Labora, and Gómez-Serrano. Our objective is to extend the local smooth solution near the sonic point \(P_s\) to the far-field state \(P_\infty\) using barriers in the \((W,Z)\) phase plane.</p>
- <p><span class="tag t-o">BCGS</span>The geometric strategy is Buckmaster–Cao-Labora–Gómez-Serrano's. A near barrier, obtained by truncating the Taylor expansion at \(P_s\), controls the trajectory as it leaves \(P_s\); a far barrier carries it the rest of the way to \(P_\infty\); the two meet in between. Three things need proving: the profile starts on the required side of each barrier, the vector field crosses each barrier in the direction that keeps the profile trapped, and the two barriers actually intersect while both of these hold. Our coefficient estimates feed the first point and the near-barrier half of the second — everything about the far barrier below is checked once in closed form at \(r=r^*\), then carried to every \(r\) nearby by continuity.</p>
- <p>The <b>far barrier</b> is a cubic that matches the profile to second order at \(P_s\) and ends at \(P_\infty\):</p>
- $$b^{\rm fl}(t)=P_s+v_1t+\tfrac{v_2}{2}t^2-\big(P_s+v_1+\tfrac{v_2}{2}\big)t^3,\quad t\in[0,1].$$
- <p>The <b>near barrier</b> is the Taylor polynomial of degree \(n=\lfloor k\rfloor\). For a curve \(b\), the sign of</p>
- $$P_b=b_Z'\,N_W(b)D_Z(b)-b_W'\,N_Z(b)D_W(b)$$
- <p>tells us which way the field crosses it. The profile starts above the near barrier, and \(P^{\rm nl}_n>0\) keeps it there. The coefficient bounds give \(P^{\rm nl}_n(s)\) two leading terms, of degrees \(n+1\) and \(2n-1\), and \(P^{\rm nl}_n(s)>0\) on \((0,s_{\rm val})\) with</p>
- $$s_{\rm val}=\Big(\tfrac{99}{100}\tfrac{|D_{Z,2}|}{2\,\partial_ZD_Z}\tfrac{n!}{Z_n}\Big)^{1/(n-2)} .$$
- <p>The barriers meet before \(s_{\rm val}\). After the meeting point the far barrier takes over, and the profile can only converge to \(P_\infty\).</p>
+ <p>Having established the required Taylor coefficient estimates, we now turn to the geometric construction of Buckmaster, Cao-Labora, and Gómez-Serrano. Our objective is to extend the local smooth solution near the sonic point \(P_s\) to the far-field state \(P_\infty\).</p>
+ <p>The construction relies on two lower barriers in the \((W,Z)\) phase plane: a near barrier, which controls the profile in a neighborhood of \(P_s\), and a far barrier, which controls the profile along the remainder of its trajectory toward \(P_\infty\).</p>
+ <p>To carry out the construction, we need to establish three properties:</p>
+ <ul>
+  <li>The smooth profile initially lies above the near barrier.</li>
+  <li>The vector field prevents the profile from crossing either barrier from above.</li>
+  <li>The two barriers intersect within their intervals of validity.</li>
+ </ul>
+ <p>The first property follows from the comparison established in the preceding section. We now establish the remaining two properties.</p>
+ <h3>Definition of the barriers</h3>
+ <p>The near barrier is given by the degree-\(n\) Taylor polynomial of the solution at \(P_s\):</p>
+ <div class="box">$$b_n^{\rm nl}(s)=\sum_{j=0}^n\frac{s^j}{j!}\binom{W_j}{Z_j},\qquad n=\lfloor k\rfloor.$$</div>
+ <p>The far barrier is a cubic polynomial that agrees with the solution through second order at \(P_s\) and terminates at \(P_\infty=(0,0)\):</p>
+ <div class="box">$$b^{\rm fl}(t)=P_s+v_1t+\frac{v_2}{2}t^2-\Big(P_s+v_1+\frac{v_2}{2}\Big)t^3,\qquad t\in[0,1],$$</div>
+ <p>where \(v_i=(W_i,Z_i)\) for \(i=1,2\).</p>
+ <p>To determine the direction in which the vector field crosses a barrier \(b=(b_W,b_Z)\), we consider</p>
+ <div class="box">$$P_b=b_Z'\,N_W(b)D_Z(b)-b_W'\,N_Z(b)D_W(b).$$</div>
+ <p>This quantity measures the orientation of the vector field relative to the tangent of the barrier. With the chosen orientation and in the region where \(D_W,D_Z>0\), positivity of \(P_b\) prevents the profile from crossing the barrier from above.</p>
+ <p>Our objective is therefore to establish positivity of \(P_b\) along the relevant portions of both barriers.</p>
 
- <h3 style="margin-top:28px">Try it: break a barrier</h3>
- <p>Before the rigorous argument, here's the intuition behind it. A barrier is just some curve from \(P_s\) out, built as a polynomial in a parameter \(t\). What makes it <em>work</em> is that the vector field crosses it in one consistent direction the whole way, and that the profile stays on the correct side of it the whole way. Write down any degree-10 polynomial for \(Z(t)\) below and see whether it holds up — or switch to the real near-and-far barrier, concatenated into one curve, and see that it does.</p>
+ <h3 style="margin-top:28px">Visualizing the barrier condition</h3>
+ <p>The interactive figure below illustrates how the validity of a barrier depends on its geometry relative to the vector field. By varying the coefficients of a polynomial curve through \(P_s\), one can examine how the sign of \(P_b\) changes along the curve. The second option displays the near and far barriers used in the construction.</p>
  <div class="hgrid" style="grid-template-columns:minmax(0,8fr) minmax(0,4fr)">
   <div>
    <div class="fig tall plate"><canvas id="cvBreak2" role="img" aria-label="Near and far barrier with one coefficient scaled by a user-chosen factor"></canvas></div>
@@ -449,11 +461,24 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   </div>
  </div>
 
- <h3 style="margin-top:28px">Why the far barrier holds, once and for all</h3>
- <p><span class="tag t-o">BCGS</span>\(P^{\rm fl}\) matches the profile closely enough at both ends that it vanishes to third order at \(P_s\) (\(t=0\)) and to first order at \(P_\infty\), where it and its derivative both vanish (\(t=1\)). Both factors come out for free, leaving \(P^{\rm fl}(t)=t^3(1-t)^2\,Q^{\rm fl}(t)\) for some degree-six \(Q^{\rm fl}\). Every coefficient of \(Q^{\rm fl}\) comes out positive in one finite computation at \(r=r^*\), so \(P^{\rm fl}(t)>0\) on \((0,1)\) there — and, by continuity, for every \(r\) close enough to \(r^*\), i.e. for \(n\) large.</p>
- <p>The denominator \(D_W\) along the far barrier stays positive the same way: a cubic in \(t\) whose coefficients are all positive at \(r=r^*\). \(D_Z\) is subtler, since \(D_Z(P_s)=0\) makes it a multiple of \(t\), with</p>
- $$\frac{D_Z(b^{\rm fl}(t))}{t}=D_{Z,1}+\tfrac12D_{Z,2}\,t+\tfrac16D^{\rm fl}_{Z,3}\,t^2.$$
- <p>At \(r=r^*\) this quadratic has two real roots \(t^{\rm in}\) &lt; \(t^{\rm out}\) in \((0,1)\), so \(D_Z>0\) away from the sub-interval \([t^{\rm in},t^{\rm out}]\) — and the two points where it vanishes sit to the left of \(P_s\), clear of where the near barrier actually connects.</p>
+ <h3 style="margin-top:28px">Validity of the far barrier</h3>
+ <p>Since the far barrier is a polynomial of fixed degree, its validity can be established through a finite computation followed by a continuity argument.</p>
+ <p>The agreement with the Taylor expansion at \(P_s\) gives</p>
+ $$P^{\rm fl}(0)=(P^{\rm fl})'(0)=(P^{\rm fl})''(0)=0.$$
+ <p>At \(P_\infty\), we also have</p>
+ $$P^{\rm fl}(1)=(P^{\rm fl})'(1)=0.$$
+ <p>Consequently, the barrier polynomial can be factored as</p>
+ $$P^{\rm fl}(t)=t^3(1-t)^2Q^{\rm fl}(t),$$
+ <p>where \(Q^{\rm fl}\) is a polynomial of degree six.</p>
+ <p>A direct computation at \(r=r^*\) establishes that every coefficient of \(Q^{\rm fl}\) is strictly positive. By continuity, these coefficients remain positive for \(r\) sufficiently close to \(r^*\). Hence,</p>
+ $$P^{\rm fl}(t)>0,\qquad t\in(0,1).$$
+ <p>It remains to determine the signs of the denominators \(D_W\) and \(D_Z\) along the far barrier. Positivity of \(D_W\) follows from a similar computation of its polynomial coefficients at \(r=r^*\).</p>
+ <p>Since \(D_Z(P_s)=0\) and \(D_Z\) is affine, we have</p>
+ $$\frac{D_Z(b^{\rm fl}(t))}{t}=D_{Z,1}+\frac{D_{Z,2}}2t+\frac{D_{Z,3}^{\rm fl}}{6}t^2,$$
+ <p>for some coefficient \(D_{Z,3}^{\rm fl}\).</p>
+ <p>At \(r=r^*\), this quadratic has two distinct roots \(t^{\rm in},t^{\rm out}\in(0,1)\). These roots persist for \(r\) sufficiently close to \(r^*\), and</p>
+ $$D_Z(b^{\rm fl}(t))>0\quad\text{for}\quad t\in(0,t^{\rm in})\cup(t^{\rm out},1].$$
+ <p>The portion of the far barrier between these two roots is replaced by a segment of the sonic locus \(D_Z=0\) when constructing the trapping region.</p>
 
  <h3 style="margin-top:28px">The profile starts on the correct side of the near barrier</h3>
  <p><span class="tag t-o">BCGS</span>Before tracking the field along the near barrier, we need to know the solution starts on the right side of it in the first place:</p>
@@ -463,25 +488,40 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <p>This is exactly the comparison proved two sections back, using the coefficient estimates from the main lemma: \(W_1<0\), \(Z_1>0\), and the sign of \(Z_{n+1}\) (odd \(n+1\) once past the base case) fix it.</p>
 
  <h3 style="margin-top:28px">Why the near barrier holds on \((0,s_{\rm val})\)</h3>
- <p><span class="tag t-a">adapted</span>Unlike the far barrier, the near barrier is a degree-\(n\) polynomial with \(n\) in the thousands by the time \(k\) is large, so there's no single finite computation to run. \(P^{\rm nl}_n\) has degree up to \(4n-1\), and every one of its Taylor coefficients at \(s=0\) is itself a sum over quadruples of indices adding to the same total — a convolution of convolutions. The discrepancy function \(\ell(i)=\min\{i,n-i\}\) organizes this: coefficients with large discrepancy (none of the four indices near \(0\) or \(n\)) decay like \(n^{-10}\) or faster, so only the handful of terms with an index pinned near an endpoint can possibly matter. Precisely, writing \(\genfrac{[}{]}{0pt}{}{n}{a}=\binom na\big(\tfrac{0.95}{1.05}\big)^{a(n-a)/n}\) for a Catalan-type weight on each index, every coefficient of \(P_n^{\rm nl}\) satisfies</p>
+ <p>Unlike the far barrier, the near barrier is a polynomial of degree \(n\), where \(n\) becomes arbitrarily large as \(k\to\infty\). Establishing its validity therefore requires estimates that hold uniformly for sufficiently large \(n\). The barrier polynomial \(P_n^{\rm nl}\) has degree at most \(4n-1\), and each of its Taylor coefficients at \(s=0\) involves a convolution sum over quadruples of indices with a prescribed total. To control these sums, we introduce the discrepancy function \(\ell(i)=\min\{i,n-i\}\), which measures the distance of an index from the endpoints \(0\) and \(n\). Contributions with sufficiently large discrepancy are suppressed by a factor of \(n^{-10}\) or smaller, allowing us to focus on terms involving indices close to the endpoints. Introducing the modified binomial weights</p>
+ $$\genfrac{[}{]}{0pt}{}{n}{a}=\binom{n}{a}\left(\frac{0.95}{1.05}\right)^{a(n-a)/n},$$
+ <p>we obtain the following estimate for the coefficients of \(P_n^{\rm nl}\):</p>
  <div class="box">$$\frac{\partial_s^{i-1}P_n^{\rm nl}(0)}{(i-1)!}\ \lesssim\ i\left(\frac{|Z_n|}{n!}\right)^{i/n}\frac{(k-n)^{i/n-\lfloor i/n\rfloor}}{n^{\min\{7,\,\ell(i)\}}},\qquad i\le4n.$$</div>
- <p>Running that bookkeeping through isolates exactly two leading contributions, of degree \(n+1\) and \(2n-1\) in \(s\) — matching the two terms already visible in the \(P^{\rm nl}_n(s)\) formula above — with every other coefficient at least a factor of \(n\) smaller once \(s\) is in the stated range. Identifying the coefficients of those two terms gives the expansion</p>
+ <p>Using the preceding coefficient estimates, we identify two leading contributions to \(P_n^{\rm nl}(s)\), of degrees \(n+1\) and \(2n-1\). On the interval under consideration, the remaining terms can be absorbed into relative \(O(n^{-1})\) errors. Computing the coefficients of these two leading terms yields the expansion</p>
  <div class="box">$$P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,\frac{N_{W,0}D_{Z,2}}2\,s^{n+1}\Big(1+O(\tfrac1n)\Big)+n\left(\frac{Z_n}{n!}\right)^2\!\partial_ZD_Z\,N_{W,0}\,s^{2n-1}\Big(1+O(\tfrac1n)\Big).$$</div>
- <p>Writing \(P^{\rm nl}_n(s)\) with those two terms factored out front leaves a bracket</p>
- $$\frac{D_{Z,2}}2\Big(1+O(\tfrac1n)\Big)+\frac{Z_n}{n!}\,\partial_ZD_Z\,s^{n-2}\Big(1+O(\tfrac1n)\Big),$$
- <p>and \(0\) &lt; \(s\) &lt; \(s_{\rm val}\) is exactly the range where the second term stays smaller in size than \(\tfrac{99}{100}\) of the first — so the bracket keeps the sign of \(D_{Z,2}<0\), and with \(N_{W,0}<0\) and \(Z_n>0\) (both from the corollaries above), the product \(P^{\rm nl}_n(s)\) comes out positive, exactly on \((0,s_{\rm val})\).</p>
+ <p>Factoring out the common term \(n\,\dfrac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\), we obtain</p>
+ $$P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\left[\frac{D_{Z,2}}2\Big(1+O(\tfrac1n)\Big)+\frac{Z_n}{n!}\,\partial_ZD_Z\,s^{n-2}\Big(1+O(\tfrac1n)\Big)\right],$$
+ <p>By the definition of \(s_{\rm val}\), for \(s\in(0,s_{\rm val})\), the magnitude of the second leading term in the bracket is at most \(99/100\) of the first, before accounting for the relative error terms. For sufficiently large \(n\), the bracket therefore retains the sign of \(D_{Z,2}<0\). Since \(N_{W,0}<0\) and \(Z_n>0\), we conclude that</p>
+ <div class="box">$$P_n^{\rm nl}(s)>0,\qquad s\in(0,s_{\rm val}),$$</div>
+ <p>establishing the validity of the near barrier on this interval.</p>
 
  <h3 style="margin-top:28px">Why the two barriers meet</h3>
  <p><span class="tag t-o">BCGS</span>Write the far barrier implicitly, as the zero set of a polynomial \(B^{\rm fl}(W,Z)\) (a resultant, eliminating \(t\) from \(b^{\rm fl}(t)=(W,Z)\)) that is positive above the far barrier and negative below it. Composing with the near barrier gives a single scalar function \(f(s)=B^{\rm fl}(b_n^{\rm nl}(s))\), and an intersection of the two curves is exactly a zero of \(f\).</p>
- <p>Because the barriers already agree to second order at \(P_s\), \(f(0)=f'(0)=f''(0)=0\), so \(f\) starts with a cubic term \(a_3s^3\). A direct computation at \(r=r^*\) gives \(a_3<0\). Further out, the \(s^n\) term — with coefficient \(a_n=\tfrac{Z_n}{n!}\partial_ZB^{\rm fl}(P_s)\) — takes over, and \(a_n>0\) since \(Z_n>0\). Exactly the same discrepancy bookkeeping as above shows every other term of \(f\) is smaller than \(\max\{|a_3|s^3,|a_n|s^n\}\) by a factor of \(n\), throughout the range where \(s_{\rm val}\) is meaningful.</p>
- <p>So \(f\) is governed by \(a_3s^3+a_ns^n\): negative for small \(s\) (the cubic term dominates, with the wrong sign), eventually positive as \(s\) grows and the \(s^n\) term catches up. By the intermediate value theorem \(f\) has a zero in between — an intersection point \(s_{\rm int}\) with \(s_{\rm int}\) &lt; \(s_{\rm val}\), exactly as the opening summary claimed.</p>
+ <p>Since the two barriers agree through second order at \(P_s\), we have \(f(0)=f'(0)=f''(0)=0\). The first nonvanishing term in the Taylor expansion of \(f\) is therefore the cubic term \(a_3s^3\). A direct computation at \(r=r^*\) gives \(a_3<0\), and this sign persists by continuity for \(r\) sufficiently close to \(r^*\). The other leading contribution is of degree \(n\), with coefficient</p>
+ $$a_n=\frac{Z_n}{n!}\partial_ZB^{\rm fl}(P_s)>0.$$
+ <p>Using the discrepancy estimates introduced in the preceding section, we control the remaining terms relative to these two leading contributions.</p>
+ <p>For sufficiently small positive \(s\), the cubic term dominates, giving \(f(s)<0\). On the other hand, setting</p>
+ $$s_*=\left(\frac{2|a_3|}{a_n}\right)^{\frac1{n-3}},$$
+ <p>we have \(f(s_*)>0\) for sufficiently large \(n\). By continuity, there exists \(s_{\rm int}\in(0,s_*)\) such that</p>
+ $$f(s_{\rm int})=B^{\rm fl}\big(b_n^{\rm nl}(s_{\rm int})\big)=0.$$
+ <p>The growth estimates on \(Z_n\) established earlier imply that \(s_*&lt;s_{\rm val}\) for sufficiently large \(n\). Consequently,</p>
+ <div class="box">$$0&lt;s_{\rm int}&lt;s_{\rm val},$$</div>
+ <p>establishing that the two barriers intersect within the interval of validity of the near barrier.</p>
 
  <h3 style="margin-top:28px">Finishing the proof: continuation to \(P_\infty\)</h3>
  <div class="grid2">
   <div>
-   <p><span class="tag t-o">BCGS</span>Build a region \(\mathcal T\): start at \(P_s\), follow the near barrier to the intersection point <b style="color:#7fe0c5">①</b>, then the far barrier <b style="color:#9ec9ff">②</b> — which crosses \(D_Z=0\) twice — until the first crossing, then the segment of \(D_Z=0\) itself to the second crossing, then the far barrier again out to \(P_\infty\); close it off with the diagonal \(W=Z\) and the line \(W=W_0\) (the pale closing edges in the figure).</p>
-   <p>\(D_W>0\) throughout \(\mathcal T\): it's affine, positive on every piece of the boundary (the two barriers, and on \(D_Z=0\) it equals \(D_W-D_Z=\alpha(W-Z)>0\)), so it can't vanish inside. A similar argument gives \(D_Z>0\) inside \(\mathcal T\) away from \(P_s\) and the segment \([P^{\rm in},P^{\rm out}]\) on its boundary. The initial solution starts inside \(\mathcal T\) — point <b style="color:#7fe0c5">①</b>, the side-of-the-barrier corollary again — and the field points inward along every boundary piece <b style="color:#9ec9ff">②</b>: across the barriers by the sign results above, along \(D_Z=0\) by direct computation, and the diagonal and \(W=W_0\) are each invariant or repelling. So the trajectory can never leave.</p>
-   <p>A trajectory trapped in a bounded region must converge to a boundary-free equilibrium, and \(D_W\ne0\) rules out everything but the equilibria of the underlying ODE. Besides \(P_\infty=(0,0)\) there are three others; one is ruled out by a short computation, the other two lie outside \(\mathcal T\) immediately. Convergence back to \(P_s\) itself is impossible too, since \(W_1<0\) means \(W\) is strictly decreasing near \(P_s\), incompatible with returning to it as \(\xi\to\infty\). The only point left is \(P_\infty\) — which is exactly Proposition 3.1.</p>
+   <p>We now construct a trapping region \(\mathcal T\) using the near and far barriers. Starting at \(P_s\), its lower boundary follows the near barrier up to the intersection point, then the far barrier up to its first intersection with the sonic locus \(D_Z=0\). Between the two intersections of the far barrier with \(D_Z=0\), the boundary follows the sonic locus itself. Beyond the second intersection, it follows the far barrier to \(P_\infty\). The region is enclosed by the diagonal \(W=Z\) and the line \(W=W_0\), as illustrated in the figure below.</p>
+   <p>Since \(D_W\) is affine and strictly positive along the boundary of \(\mathcal T\), it remains positive throughout the region. In particular, along the segment of the sonic locus, we have</p>
+   $$D_W=D_W-D_Z=\alpha(W-Z)>0.$$
+   <p>A similar argument establishes positivity of \(D_Z\) in the interior of \(\mathcal T\). The comparison with the near barrier established earlier ensures that the smooth profile initially lies inside \(\mathcal T\). The validity of the barriers, together with the direction of the vector field along the remaining boundary segments, prevents the trajectory from leaving the region.</p>
+   <p>It remains to establish convergence to \(P_\infty\). We examine the possible limiting equilibria of the trajectory within \(\mathcal T\). Besides \(P_\infty=(0,0)\), the underlying ODE admits three other equilibria, which can be excluded either by direct computation or by their location outside \(\mathcal T\). Furthermore, convergence back to \(P_s\) is impossible: since \(W_1<0\), continuity implies that \(W'\) is strictly negative in a neighborhood of \(P_s\), preventing the trajectory from approaching \(P_s\) as \(\xi\to\infty\).</p>
+   <p>Consequently, once convergence to an equilibrium is established, the only possible limit is \(P_\infty\). This completes the continuation of the smooth profile from \(P_s\) to \(P_\infty\).</p>
   </div>
   <div>
    <div class="fig tall plate"><canvas id="cvTrap" role="img" aria-label="The trapping region: near barrier, far barrier, the sonic-line segment between them, and the closing edges, with the vector field and the true profile"></canvas></div>
