@@ -29,9 +29,11 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:21px;margin-top:1.2em}
-p{margin:0 0 1em;max-width:68ch}a{color:var(--blue)}
+p{margin:0 0 1em}a{color:var(--blue)}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+.wrap{max-width:900px;margin:0 auto}
+.wrap.wide{max-width:1200px}
+.prose{max-width:900px;margin:0 auto}
 section.band{border-top:1px solid var(--line);scroll-margin-top:56px}
 html{scroll-padding-top:60px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -96,10 +98,12 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 
 <header class="hero band" id="top">
  <div class="wrap">
+  <div class="prose">
   <h1>Taylor Coefficient Estimates for Self-Similar Imploding 3D Compressible Euler Flows</h1>
   <div class="meta">Krisha Garg · New York University · with mentor Prof. Tristan Buckmaster · γ = 7/5</div>
   <p>This talk is about smooth, self-similar imploding solutions to the three-dimensional isentropic compressible Euler equations for the physical adiabatic exponent \(\gamma=7/5\), following the construction of <a href="https://arxiv.org/abs/2208.09445" target="_blank" rel="noopener">Buckmaster, Cao-Labora, and Gómez-Serrano</a>. We'll focus on one part of that construction: showing a smooth solution exists all the way from the sonic point out to the far-field state. A central part of the proof is a set of bounds on the Taylor coefficients of the solution near the sonic point, which the original paper gets through binomial estimates plus some additional machinery. We adapt a Catalan-type rescaling of the coefficients from <a href="https://arxiv.org/abs/2410.15619" target="_blank" rel="noopener">Buckmaster and Chen</a> to reduce that reliance on binomial estimates, by using rigorous interval arithmetic together with an inductive argument. We then carry the rest of the construction through on these new bounds, which simplifies part of what follows.</p>
   <p>The full write-up is available as a <a href="writing-sample.pdf" target="_blank" rel="noopener">writing sample (PDF)</a>; this website exists alongside it to illustrate the same argument more directly, with live, interactive figures. AI tools were used to assist the development of this website.</p>
+  </div>
  </div>
 </header>
 
@@ -114,7 +118,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 </div></section>
 
 <section class="band" id="problem"><div class="wrap">
- <div>
+ <div class="prose">
   <h2>Setting up the equation</h2>
   <p>We study the construction of smooth self-similar imploding solutions to the 3D compressible Euler equations:</p>
   \begin{equation}
@@ -150,7 +154,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  </div>
 </div></section>
 
-<section class="band" id="full"><div class="wrap">
+<section class="band" id="full"><div class="wrap wide">
  <h2>Geometric Picture</h2>
  <div class="hgrid" style="grid-template-columns:minmax(0,8fr) minmax(0,4fr)">
   <div>
@@ -174,7 +178,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  </div>
 </div></section>
 
-<section class="band" id="directions"><div class="wrap">
+<section class="band" id="directions"><div class="wrap wide">
  <h2>Choice of tangent direction at the sonic point</h2>
  <p>At the sonic point \(P_s\), there are two possible tangent directions, \(v_+\) and \(v_-\), corresponding to the eigenvectors of the linearized desingularized system. Along \(v_+\), a smooth connection between \(P_0\) and \(P_\infty\) is not possible; a global connection instead requires introducing a discontinuity, such as a shock. We therefore follow Buckmaster, Cao-Labora, and Gómez-Serrano and consider the \(v_-\) direction.</p>
  <p>Even along \(v_-\), a global smooth solution need not exist for an arbitrary choice of \(r\), since the trajectory may encounter the singular set \(D=0\) at a point other than \(P_s\).</p>
@@ -203,6 +207,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 </div></section>
 
 <section class="band" id="riemann"><div class="wrap">
+ <div class="prose">
  <h2>Riemann invariants</h2>
  <p>With \(w=u+\sigma\), \(z=u-\sigma\) and \(w=\tfrac1r\tfrac{R}{T-t}W(\xi)\), \(z=\tfrac1r\tfrac{R}{T-t}Z(\xi)\), the system splits so that only the denominator of the \(Z\) equation vanishes at the sonic point:</p>
  <div class="box">
@@ -215,11 +220,12 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  \end{equation}
  </div>
  <p>For \(\gamma=7/5\): \(D_W=1+\tfrac35W+\tfrac25Z\) and \(D_Z=1+\tfrac25W+\tfrac35Z\). The \(N\)'s are quadratic. Every figure on this page is computed live from these formulas.</p>
+ </div>
 </div></section>
 
 
-<section class="band" id="outline"><div class="wrap">
- <div>
+<section class="band" id="outline"><div class="wrap wide">
+ <div class="prose">
   <h2>Outline of the construction</h2>
   <p>The full construction consists of constructing a solution from \(P_0\) to \(P_s\), continuing a smooth sonic profile from \(P_s\) to \(P_\infty\) and using a shooting argument in \(r\) to match the two. This talk focuses on showing the existence of the smooth profile from \(P_s\) to \(P_\infty\) and on the Taylor coefficient estimates needed for it.</p>
   <p>For context, here is how that shooting argument works: following the \(v_-\) direction from \(P_s\), the far-field branch (\(\xi>0\)) reaches \(P_\infty\) for \(r\) anywhere in \((r_3,r_4)\), but the origin-side branch (\(\xi<0\)) is more delicate: we can show there exists some \(r\) such that it runs into \(D_W=0\), and some \(r\) such that it runs into \(D_Z=0\). Continuity in \(r\) then forces some value in between at which the origin-side branch reaches \(P_0\) exactly. That value is \(r^{(3)}\), numerically \(\approx1.07940\), the value used in the figures above. The \(r\) slider on the phase portrait in the geometric picture above helps visualize this: move it off the matched value and you can see the trajectory miss \(P_0\) on one side or the other. The same continuity argument works more generally: for \(\gamma=7/5\) and every sufficiently large odd \(n\), it produces an \(r^{(n)}\in(r_n,r_{n+1})\) for which the origin-side branch reaches \(P_0\) exactly.</p>
@@ -251,7 +257,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   <p>For each integer \(j>1\), define \(r_j\) by \(k(r_j)=j\).</p>
   <p>We construct a local profile by Taylor-expanding the solution at \(P_s\). The coefficients of the \(n\)-th term of this expansion are given recursively in terms of the lower-order ones; in particular, the equation for \(Z_n\) carries a factor \(n-k(r)\) in its denominator, which is exactly why careful coefficient estimates are needed whenever \(r\) sits close to one of the values \(r_n\).</p>
   <h3>From \(P_s\) to \(P_\infty\): the barrier construction</h3>
-  <div class="grid2">
+ </div>
+ <div class="grid2">
    <div>
     <p>The continuation of the smooth profile from \(P_s\) to \(P_\infty\) relies on two barriers: a near barrier, obtained by truncating the Taylor expansion at \(P_s\), and a far barrier, given by a cubic polynomial. Together, these barriers form the lower boundary of a trapping region, while simpler curves provide the upper boundary.</p>
     <p>Since the near barrier agrees with the smooth profile through order \(n\), the two curves are nearly indistinguishable in a neighborhood of \(P_s\). However, the Taylor coefficient estimates ensure that the profile initially lies above the near barrier. Although the vector field is nearly tangent to the barrier in this neighborhood, it points into the trapping region, preventing the profile from crossing the barrier from above.</p>
@@ -263,6 +270,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
     <p class="note">The field points inward along both curves the whole way from \(P_s\) to \(P_\infty\), so a trajectory that starts between them — the true profile, in orange — can never cross out. The yellow arrows sit right on the near barrier to show that directly. Even though the field looks almost tangential to the barrier, its normal component still points inward. The inset zooms in on the same stretch near \(P_s\).</p>
    </div>
   </div>
+ <div class="prose">
   <h3>Our contribution</h3>
   <p><span class="tag t-n">this work</span>The validity of the barriers depends on estimates on the signs and sizes of the Taylor coefficients at the sonic point \(P_s\). For \(\gamma=7/5\), we study the parameters in the interval \((r_n,r_{n+1})\) for sufficiently large odd integers \(n\). Near the endpoints of the interval, the factor \(n-k(r)\) in the denominator of \(Z_n\) makes these estimates particularly important.</p>
   <p>Our contribution concerns these estimates. In the original paper, by Buckmaster, Cao-Labora, and Gómez-Serrano, these estimates make use of binomial estimates on the coefficients. In an attempt to reduce this reliance, we adapt a Catalan-type normalization from Buckmaster and Chen to the coupled Euler profile equations. More specifically, we prove a finite base case using rigorous interval arithmetic and use it to get stronger bounds which help close the induction for an estimate on the growth rate of the normalized \(Z_i\) coefficients. The resulting bounds help us show the validity of the barrier. We also adapt some of the subsequent arguments which rely on these bounds. Together, these bounds provide the coefficient control needed in the barrier argument.</p>
@@ -270,7 +278,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 </div></section>
 
 <section class="band" id="focus"><div class="wrap">
- <div>
+ <div class="prose">
   <h2>What this talk covers</h2>
   <p>In the writing sample, Section 2 contains our main contribution. The application of those estimates and how they help show the solution between \(P_s\) and \(P_\infty\) is shown in Section 3. The rigorous proof of the local construction at \(P_s\), including the first-order expansion, the recurrence relations, and convergence of the Taylor series, is deferred to Section 4.</p>
   <p>This talk follows a similar path, piece by piece: the Taylor recurrence, then the Catalan rescaling and the inductive estimates — Section 2's contribution — then the two barriers that carry out Section 3's argument, and finally, in the Local construction section, the rigorous derivation behind Section 4. What is new here, what is adapted, and what follows Buckmaster–Cao-Labora–Gómez-Serrano directly is noted throughout.</p>
@@ -281,7 +289,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <h1 style="margin:0">Taylor coefficient estimates</h1>
 </div></section>
 
-<section class="band" id="taylor"><div class="wrap">
+<section class="band" id="taylor"><div class="wrap wide">
  <h2>Taylor recurrence relations and the small divisor</h2>
  <div class="grid2">
   <div>
@@ -315,6 +323,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 </div></section>
 
 <section class="band" id="catalan"><div class="wrap">
+ <div class="prose">
   <h2>Catalan normalization</h2>
   <p>The quadratic structure of the recurrence relations gives rise to convolution sums of the form</p>
   $$\sum_{j=0}^n\binom nj Z_jZ_{n-j}.$$
@@ -332,9 +341,10 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   <p>Using the normalization \(Z_j=j!\,\mathcal C_j\widehat z_j\), we obtain</p>
   <div class="box">$$\sum_{j=0}^n\binom nj|Z_jZ_{n-j}|=n!\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}|\widehat z_j\widehat z_{n-j}|\le n!\,\mathcal C_{n+1}\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|\le4n!\,\mathcal C_n\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|.$$</div>
   <p>Thus, after normalization, the problem of estimating the convolution sums reduces to controlling products of the normalized coefficients, without having to estimate the individual binomial factors. In the following section, we establish bounds on these products together with an approximate recurrence for \(\widehat z_n\), using rigorous interval arithmetic and induction.</p>
+ </div>
 </div></section>
 
-<section class="band" id="estimates"><div class="wrap">
+<section class="band" id="estimates"><div class="wrap wide">
  <h2>Estimates on normalized Taylor coefficients</h2>
  <div class="grid2">
   <div>
@@ -381,7 +391,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    </div>
   </div>
  </div>
- <div>
+ <div class="prose">
    <p><b>Proof of finite base case.</b> Everything here is checked by rigorous interval arithmetic at \(r=r^*\). We fix \(\ell_0=1\) and choose \(n_0\) large enough that the monotonicity and the limiting ratio law start holding; we then choose \(j_0\) large enough that (c) starts holding; with \(j_0,\ell_0\) fixed, (b) then holds for any \(n_1-N\) past a threshold depending only on \(j_0,\ell_0\), so we take \(N\) large enough and \(n_1\) large enough past that. In practice \(n_0=600\,000\) is far larger than the lemma actually needs — it's set that large only to simplify the induction proving the main lemma.<span style="float:right">∎</span></p>
    <p>To close the induction, we need sharper control of the individual products appearing in the convolution sums. Following Buckmaster and Chen, we establish a product comparison estimate that captures the decay of these products away from the endpoints of the convolution.</p>
    <p><span class="tag t-a">adapted</span><b>A product comparison</b>, from Buckmaster and Chen:</p>
@@ -413,7 +423,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 </div></section>
 
 <section class="band" id="corollaries"><div class="wrap">
- <div>
+ <div class="prose">
   <h2>Estimates on the original Taylor coefficients</h2>
   <p>Having established the inductive estimates for the normalized Taylor coefficients, we now translate them into bounds on the original coefficients \(Z_n\). These bounds will be used to control the higher-order terms in the construction of the near barrier.</p>
   <p>Using \(Z_n=n!\,\mathcal C_n\widehat z_n\) and the fact that \(\mathcal C_n/\mathcal C_{n-1}\to4\) as \(n\to\infty\), we recover the following estimate for the original Taylor coefficients, with a slightly larger relative error \(\delta=0.05\):</p>
@@ -426,7 +436,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  </div>
 </div></section>
 
-<section class="band" id="barriers"><div class="wrap">
+<section class="band" id="barriers"><div class="wrap wide">
+ <div class="prose">
  <h2>Barrier construction and global extension</h2>
  <p>Having established the required Taylor coefficient estimates, we now turn to the geometric construction of Buckmaster, Cao-Labora, and Gómez-Serrano. Our objective is to extend the local smooth solution near the sonic point \(P_s\) to the far-field state \(P_\infty\).</p>
  <p>The construction relies on two lower barriers in the \((W,Z)\) phase plane: a near barrier, which controls the profile in a neighborhood of \(P_s\), and a far barrier, which controls the profile along the remainder of its trajectory toward \(P_\infty\).</p>
@@ -451,6 +462,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 
  <h3 style="margin-top:28px">Visualizing the barrier condition</h3>
  <p>The interactive figure below illustrates how the validity of a barrier depends on its geometry relative to the vector field. By varying the coefficients of a polynomial curve through \(P_s\), one can examine how the sign of \(P_b\) changes along the curve. The second option displays the near and far barriers used in the construction.</p>
+ </div>
  <div class="hgrid" style="grid-template-columns:minmax(0,8fr) minmax(0,4fr)">
   <div>
    <div class="fig tall plate"><canvas id="cvBreak2" role="img" aria-label="Near and far barrier with one coefficient scaled by a user-chosen factor"></canvas></div>
@@ -481,6 +493,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   </div>
  </div>
 
+ <div class="prose">
  <h3 style="margin-top:28px">Validity of the far barrier</h3>
  <div class="box">
  <p><b>Proposition.</b> Let \(\gamma=7/5\) and \(r&lt;r^*\) be sufficiently close to \(r^*\). Then the far barrier \(b^{\rm fl}(t)\) satisfies:</p>
@@ -563,6 +576,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <p><b>Proposition.</b> Let \(\gamma=7/5\), \(n\) be a sufficiently large odd integer, and \(r\in(r_n,r_{n+1})\). Then the local analytic profile constructed along the \(v_-\) direction at \(P_s\) extends smoothly to all \(\xi>0\), with</p>
  $$\lim_{\xi\to\infty}(W(\xi),Z(\xi))=P_\infty=(0,0).$$
  </div>
+ </div>
  <div class="grid2">
   <div>
    <p>We now construct a trapping region \(\mathcal T\) using the near and far barriers. Starting at \(P_s\), its lower boundary follows the near barrier up to the intersection point, then the far barrier up to its first intersection with the sonic locus \(D_Z=0\). Between the two intersections of the far barrier with \(D_Z=0\), the boundary follows the sonic locus itself. Beyond the second intersection, it follows the far barrier to \(P_\infty\). The region is enclosed by the diagonal \(W=Z\) and the line \(W=W_0\), as illustrated in the figure below.</p>
@@ -581,6 +595,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 </div></section>
 
 <section class="band" id="local"><div class="wrap">
+ <div class="prose">
  <h2>Local construction at the sonic point</h2>
  <p>Following Buckmaster, Cao-Labora, and Gómez-Serrano, we establish the local existence of an analytic profile through \(P_s\), providing a justification for the Taylor expansions and recurrence relations used in the preceding sections.</p>
 
@@ -655,12 +670,15 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <h3>Conclusion</h3>
  <p>The local analytic construction provides the foundation for the Taylor coefficient estimates developed on this website. By combining Catalan normalization, rigorous interval arithmetic, and inductive arguments, we obtain sharper control of the higher-order coefficients. These estimates are then used to establish the validity of the near barrier and its intersection with the far barrier, illustrating how local information at the sonic point can be used to control the global behavior of the self-similar profile.</p>
  <p>A more detailed treatment of the estimates, proofs, and computational verification is available in the accompanying <a href="writing-sample.pdf" target="_blank" rel="noopener">writing sample (PDF)</a>.</p>
+ </div>
 </div></section>
 
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+ <div class="prose">
  <p>Based on the construction of Buckmaster, Cao-Labora and Gómez-Serrano, and the Catalan normalisation of Buckmaster and Chen. Full statements and references are in the accompanying writing sample.</p>
+ </div>
 </div></footer>
 
 <script>
