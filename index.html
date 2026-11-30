@@ -88,6 +88,48 @@ footer{font-size:14px;color:var(--mut)}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media(max-width:600px){body{font-size:16px}table{font-size:13px}}
+
+/* Layout-only refinements: retain the original content and visualizations.
+   Reading columns are consistent; wide space is reserved for figures. */
+section.band .wrap.wide > h2,
+section.band .wrap.wide > h3 {
+  max-width:900px;
+  margin-left:auto;
+  margin-right:auto;
+}
+section.band .wrap.wide > .prose + .hgrid,
+section.band .wrap.wide > .hgrid + .prose,
+section.band .wrap.wide > .prose + .grid2,
+section.band .wrap.wide > .grid2 + .prose {
+  margin-top:24px;
+}
+.grid2,.hgrid {row-gap:28px}
+.prose p {line-height:1.7}
+.prose h3 {margin-top:1.6em}
+.box {
+  max-width:100%;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:14px 18px;
+  margin:18px 0 22px;
+}
+.box mjx-container[display="true"] {margin-top:.6em!important;margin-bottom:.6em!important}
+@media (min-width:1081px) {
+  /* Give explanations and controls room beside the phase portraits. */
+  .hgrid[style*="8fr"] {
+    grid-template-columns:minmax(0,7fr) minmax(0,5fr)!important;
+  }
+}
+@media (max-width:1080px) {
+  /* Inline desktop grid ratios previously overrode the mobile layout. */
+  .hgrid,.hgrid[style],.grid2 {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+@media (max-width:600px) {
+  .band {padding-left:16px;padding-right:16px}
+  .box {padding:12px 14px}
+}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'ams'},svg:{fontCache:'global'},options:{skipHtmlTags:['script','style','textarea','svg','canvas']}};
