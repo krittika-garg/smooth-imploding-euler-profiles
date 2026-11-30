@@ -456,18 +456,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    </div>
    <p>The last estimate identifies the leading-order behavior of the normalized coefficients, while the preceding estimates provide the control needed to bound the remaining terms in the recurrence.</p>
    <p>The proof has three parts.</p>
-   <p><span class="tag t-n">this work</span><b>A finite base case at \(r=r^*\).</b> As \(r\to r^*\), we have \(\kappa\to\infty\), and for each fixed \(m\), the approximate recurrence reduces to the limiting form</p>
-   <div class="box">$$\widehat z_m\approx\tfrac{C_*}{4}m\widehat z_{m-1}.$$</div>
-   <p>This allows us to verify the base case at a single parameter value, \(r=r^*\). Since the base case involves only finitely many coefficients, continuity extends the strict estimates to all \(r\) sufficiently close to \(r^*\). The estimates for higher-order coefficients are then established inductively.</p>
-  <p>Precisely: fix \(\gamma=7/5\) and evaluate every coefficient at \(r=r^*(7/5)\). With \(\ell_0=1\), \(n_0=600\,000\), and \(c_*:=|C_*|\), there exist integers \(j_0,n_1,N\) with \(j_0\ge n_0\), \(N\ge1\), and \(n_1-N\ge\max\{2n_0+2,\,j_0+1\}\), for which:</p>
-   <div class="box">
-   (a) With \(\overline C_1:=49\): \(|\widehat z_j\widehat z_{n-j}|\le\overline C_1|\widehat z_n|\) for every \(0\le n\le n_1\). The \(W\)/\(Z\) coupling bound \(|W_i|\le2|Z_i|\) holds for every \(1\le j\le n_1\). The monotonicity \(|\widehat z_{n-1}|<|\widehat z_n|\) and the limiting ratio law \(\widehat z_m\approx\tfrac{C_*}{4}m\widehat z_{m-1}\) hold for every \(n_0\le n\le n_1\). Moreover \(\overline C_1>\max\{1,|\widehat z_0|\}\).<br><br>
-   (b) For every \(1\le j\le j_0\) and \(0\le\ell\le\ell_0\),
-   $$\left(\frac{c_*}{4}(1-\widehat\delta)\right)^{j-1}(n_1+1-N-j_0)^{j-1}\ge2^{j-1}\frac{|\widehat z_{j+\ell-1}|}{\max\{|\widehat z_\ell|,1\}}.$$
-   <br>(c) With \(M_1:=\displaystyle\max_{0\le\ell\le\ell_0}\frac{|\widehat z_{n_0}|}{n_0!\max\{|\widehat z_\ell|,1\}}\left(\frac{c_*}{4}\right)^{\ell-n_0}\),
-   $$\left(\frac1{j_0+\ell_0}\right)^{\ell_0}\frac1{M_1}\frac{(9/5)^{j_0}}{3j_0^{1/2}}>1.$$
-   </div>
-   <p>Part (a) alone is the base case the main induction above needs. Parts (b) and (c) are extra: they separately supply the base case for the product-comparison lemma below.</p>
   </div>
   <div>
    <div class="tabs" role="group" aria-label="Which estimate">
@@ -492,6 +480,18 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   </div>
  </div>
  <div class="prose">
+   <p><span class="tag t-n">this work</span><b>A finite base case at \(r=r^*\).</b> As \(r\to r^*\), we have \(\kappa\to\infty\), and for each fixed \(m\), the approximate recurrence reduces to the limiting form</p>
+   <div class="box">$$\widehat z_m\approx\tfrac{C_*}{4}m\widehat z_{m-1}.$$</div>
+   <p>This allows us to verify the base case at a single parameter value, \(r=r^*\). Since the base case involves only finitely many coefficients, continuity extends the strict estimates to all \(r\) sufficiently close to \(r^*\). The estimates for higher-order coefficients are then established inductively.</p>
+  <p>Precisely: fix \(\gamma=7/5\) and evaluate every coefficient at \(r=r^*(7/5)\). With \(\ell_0=1\), \(n_0=600\,000\), and \(c_*:=|C_*|\), there exist integers \(j_0,n_1,N\) with \(j_0\ge n_0\), \(N\ge1\), and \(n_1-N\ge\max\{2n_0+2,\,j_0+1\}\), for which:</p>
+   <div class="box">
+   (a) With \(\overline C_1:=49\): \(|\widehat z_j\widehat z_{n-j}|\le\overline C_1|\widehat z_n|\) for every \(0\le n\le n_1\). The \(W\)/\(Z\) coupling bound \(|W_i|\le2|Z_i|\) holds for every \(1\le j\le n_1\). The monotonicity \(|\widehat z_{n-1}|<|\widehat z_n|\) and the limiting ratio law \(\widehat z_m\approx\tfrac{C_*}{4}m\widehat z_{m-1}\) hold for every \(n_0\le n\le n_1\). Moreover \(\overline C_1>\max\{1,|\widehat z_0|\}\).<br><br>
+   (b) For every \(1\le j\le j_0\) and \(0\le\ell\le\ell_0\),
+   $$\left(\frac{c_*}{4}(1-\widehat\delta)\right)^{j-1}(n_1+1-N-j_0)^{j-1}\ge2^{j-1}\frac{|\widehat z_{j+\ell-1}|}{\max\{|\widehat z_\ell|,1\}}.$$
+   <br>(c) With \(M_1:=\displaystyle\max_{0\le\ell\le\ell_0}\frac{|\widehat z_{n_0}|}{n_0!\max\{|\widehat z_\ell|,1\}}\left(\frac{c_*}{4}\right)^{\ell-n_0}\),
+   $$\left(\frac1{j_0+\ell_0}\right)^{\ell_0}\frac1{M_1}\frac{(9/5)^{j_0}}{3j_0^{1/2}}>1.$$
+   </div>
+   <p>Part (a) alone is the base case the main induction above needs. Parts (b) and (c) are extra: they separately supply the base case for the product-comparison lemma below.</p>
    <p><b>Proof of finite base case.</b> Everything here is checked by rigorous interval arithmetic at \(r=r^*\). We fix \(\ell_0=1\) and choose \(n_0\) large enough that the monotonicity and the limiting ratio law start holding; we then choose \(j_0\) large enough that (c) starts holding; with \(j_0,\ell_0\) fixed, (b) then holds for any \(n_1-N\) past a threshold depending only on \(j_0,\ell_0\), so we take \(N\) large enough and \(n_1\) large enough past that. In practice \(n_0=600\,000\) is far larger than the lemma actually needs — it's set that large only to simplify the induction proving the main lemma.<span style="float:right">∎</span></p>
    <p>To close the induction, we need sharper control of the individual products appearing in the convolution sums. Following Buckmaster and Chen, we establish a product comparison estimate that captures the decay of these products away from the endpoints of the convolution.</p>
    <p><span class="tag t-a">adapted</span><b>A product comparison</b>, from Buckmaster and Chen:</p>
