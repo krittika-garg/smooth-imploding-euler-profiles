@@ -582,52 +582,79 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 
 <section class="band" id="local"><div class="wrap">
  <h2>Local construction at the sonic point</h2>
- <p>Following Buckmaster, Cao-Labora, and Gómez-Serrano, we establish the local existence of an analytic profile through the sonic point \(P_s\). This construction provides the Taylor recurrence relations used throughout the preceding sections.</p>
+ <p>Following Buckmaster, Cao-Labora, and Gómez-Serrano, we establish the local existence of an analytic profile through \(P_s\), providing a justification for the Taylor expansions and recurrence relations used in the preceding sections.</p>
 
- <h3>First-order expansion</h3>
- <p>At the sonic point \(P_s=(W_0,Z_0)\), we have</p>
- $$D_Z(P_s)=N_Z(P_s)=0,\qquad D_W(P_s)\ne0.$$
- <p>By translation invariance of the autonomous system, we may assume that \(P_s\) is attained at \(\xi=0\). Evaluating the \(W\)-equation at \(P_s\) gives</p>
+ <h3>First-order expansion at \(P_s\)</h3>
+ <p>Since \(D_W(P_s)\ne0\), evaluating the profile equation at \(P_s\) gives</p>
  $$W_1=\frac{N_W(P_s)}{D_W(P_s)}.$$
- <p>To determine \(Z_1\), we differentiate the identity \(D_ZZ'=N_Z\) and evaluate it at \(\xi=0\), obtaining</p>
- $$\big(\partial_WD_Z(P_s)W_1+\partial_ZD_Z(P_s)Z_1\big)Z_1=\partial_WN_Z(P_s)W_1+\partial_ZN_Z(P_s)Z_1.$$
- <p>This is a quadratic equation in \(Z_1\), whose two roots determine the two possible tangent directions</p>
- $$v_-=(W_1,Z_1),\qquad v_+=(W_1,\widehat Z_1).$$
- <p>These directions correspond to the eigenvectors of the linearization of the desingularized system at \(P_s\). The construction proceeds along \(v_-\).</p>
- <p>Let \(\lambda_-\) and \(\lambda_+\) denote the corresponding eigenvalues. Using the trace of the Jacobian, their ratio can be expressed as</p>
- $$k(r)=\frac{\lambda_+}{\lambda_-}=\frac{\partial_ZN_Z(P_s)-Z_1\partial_ZD_Z(P_s)}{D_{Z,1}},$$
- <p>where</p>
- $$D_{Z,1}=\partial_WD_Z(P_s)W_1+\partial_ZD_Z(P_s)Z_1.$$
- <p>For \(\gamma=7/5\), an explicit computation, together with a computer-assisted verification of strict monotonicity, establishes that \(k(r)\) is strictly increasing on \((1,r^*)\), with</p>
- $$\lim_{r\to1^+}k(r)=1,\qquad\lim_{r\to(r^*)^-}k(r)=+\infty.$$
- <p>Consequently, for every integer \(j>1\), there exists a unique parameter \(r_j\) such that \(k(r_j)=j\).</p>
+ <p>Differentiating the identity \(D_ZZ'=N_Z\) at \(\xi=0\) yields</p>
+ $$\left(\nabla D_Z(P_s)\cdot(W_1,Z_1)\right)Z_1=\nabla N_Z(P_s)\cdot(W_1,Z_1).$$
+ <p>The two roots of this quadratic equation determine the tangent directions</p>
+ $$v_-=(W_1,Z_1),\qquad v_+=(W_1,\widehat Z_1),$$
+ <p>which are eigenvectors of the linearized desingularized system at \(P_s\). We proceed with the direction \(v_-\).</p>
+ <div class="box">
+ <p><b>Lemma.</b> Define</p>
+ $$D_{Z,1}=\nabla D_Z(P_s)\cdot(W_1,Z_1).$$
+ <p>Then the eigenvalue ratio satisfies</p>
+ $$k(r)=\frac{\lambda_+}{\lambda_-}=\frac{\partial_ZN_Z(P_s)-Z_1\partial_ZD_Z(P_s)}{D_{Z,1}}.$$
+ <p>Furthermore, \(k(r)\) is smooth and strictly increasing, with</p>
+ $$k(1)=1,\qquad\lim_{r\to(r^*)^-}k(r)=+\infty.$$
+ <p>Consequently, \(k\) defines a bijection between \([1,r^*)\) and \([1,\infty)\).</p>
+ </div>
+ <p><b>Proof.</b> The expression for \(k(r)\) follows from the eigenvalue and trace identities for the Jacobian at \(P_s\). Its limiting behavior follows from the equivalent expression</p>
+ $$k(r)=\frac{\nabla D_Z(P_s)\cdot v_+}{\nabla D_Z(P_s)\cdot v_-}.$$
+ <p>The numerator remains positive as \(r\to r^*\), while the denominator tends to zero. Strict monotonicity is established through a computer-assisted computation.</p>
 
  <h3>Derivation of the Taylor recurrence relations</h3>
- <p>We seek a local solution of the form</p>
+ <p>Having fixed the first-order coefficients, we seek a formal power-series solution</p>
  $$W(\xi)=\sum_{m=0}^\infty\frac{W_m}{m!}\xi^m,\qquad Z(\xi)=\sum_{m=0}^\infty\frac{Z_m}{m!}\xi^m.$$
- <p>Differentiating \(D_WW'=N_W\) a total of \(m-1\) times and evaluating at \(\xi=0\), the Leibniz rule gives</p>
+ <p>Applying \(m-1\) derivatives to \(D_WW'=N_W\) and evaluating at \(\xi=0\) gives</p>
  $$D_{W,0}W_m=N_{W,m-1}-\sum_{j=0}^{m-2}\binom{m-1}{j}D_{W,m-1-j}W_{j+1}.$$
- <p>Since \(D_{W,0}\ne0\), this determines \(W_m\) in terms of the lower-order coefficients.</p>
- <p>For the \(Z\)-equation, the vanishing of \(D_Z\) at \(P_s\) requires differentiating \(D_ZZ'=N_Z\) a total of \(m\) times. Isolating the terms involving \(Z_m\) and using the expression for \(k(r)\), we obtain</p>
- $$D_{Z,1}(m-k)Z_m=-\sum_{j=1}^{m-2}\binom mjD_{Z,m-j}Z_{j+1}+\big(N_{Z,m}-\partial_ZN_Z(P_s)Z_m\big)-Z_1W_m\partial_WD_Z(P_s).$$
- <p>The right-hand side depends only on \(W_m\) and the coefficients of lower order. Thus, provided \(k\notin\mathbb N\), the two recurrences uniquely determine all Taylor coefficients successively.</p>
-
- <h3>Behavior of the coefficients near integer \(k\)</h3>
- <p>The factor \(m-k\) in the recurrence for \(Z_m\) introduces a small divisor when \(k\) approaches an integer \(n\ge2\). Inductively estimating the recurrence relations gives</p>
- $$|W_m|\lesssim_m1+|k-n|^{-\lfloor\frac{m-2}{n-1}\rfloor},\qquad|Z_m|\lesssim_m1+|k-n|^{-\lfloor\frac{m-1}{n-1}\rfloor}.$$
- <p>In particular, as \(k\to n\),</p>
- $$W_m=O(1),\qquad m\le n,\qquad\qquad Z_m=O(1),\qquad m&lt;n,$$
- <p>while</p>
- $$Z_n=O\big(|k-n|^{-1}\big).$$
- <p>These estimates describe how the small-divisor singularity propagates through the higher-order coefficients.</p>
+ <p>For the \(Z\)-equation, since \(D_Z(P_s)=0\), we instead apply \(m\) derivatives to \(D_ZZ'=N_Z\). Isolating all terms involving \(Z_m\), we obtain</p>
+ $$\big(mD_{Z,1}+Z_1\partial_ZD_Z(P_s)-\partial_ZN_Z(P_s)\big)Z_m=-\sum_{j=1}^{m-2}\binom mjD_{Z,m-j}Z_{j+1}+\big(N_{Z,m}-\partial_ZN_Z(P_s)Z_m\big)-Z_1\partial_WD_Z(P_s)W_m.$$
+ <p>By the expression for \(k(r)\) established above, the coefficient on the left-hand side reduces to</p>
+ $$(m-k)D_{Z,1}.$$
+ <p>We thus recover the recurrence relations introduced in the Taylor coefficient estimates section. For noninteger \(k\), these relations uniquely determine a formal power series with the prescribed tangent direction.</p>
 
  <h3>Convergence of the Taylor series</h3>
- <p>It remains to establish that the formal Taylor series defines a genuine local solution.</p>
- <p>For noninteger \(k\), a majorant argument based on the Catalan convolution identity yields a constant \(C>0\) such that</p>
+ <div class="box">
+ <p><b>Proposition.</b> Let \(I\subset(r_n,r_{n+1})\) be a closed interval. There exists a constant \(C=C(I,\gamma)>0\) such that, uniformly for \(r\in I\),</p>
  $$|W_m|+|Z_m|\le C^{m+1}m!.$$
- <p>Consequently, the Taylor series converge absolutely for \(|\xi|&lt;C^{-1}\). Substitution into the equations with denominators cleared establishes the existence of a local analytic solution through \(P_s\).</p>
- <p>Moreover, the coefficient bounds can be made uniform on compact subintervals of \((r_n,r_{n+1})\), yielding continuous dependence of the local profile on the parameter \(r\).</p>
- <p>This completes the local analytic construction underlying the Taylor coefficient estimates and the subsequent barrier argument.</p>
+ <p>Consequently, the Taylor series converge for \(|\xi|&lt;1/C\) and define a local analytic profile that depends continuously on \(r\).</p>
+ </div>
+ <p><b>Proof.</b> We introduce the factorial-normalized coefficients</p>
+ $$w_m=\frac{W_m}{m!},\qquad z_m=\frac{Z_m}{m!},$$
+ <p>and similarly define \(d_{\circ,m}\) and \(n_{\circ,m}\) for \(\circ\in\{W,Z\}\).</p>
+ <p>Using the recurrence relations, we establish inductively that</p>
+ $$|w_m|+|z_m|+\sum_{\circ\in\{W,Z\}}\left(|d_{\circ,m}|+|n_{\circ,m}|\right)\le\mathcal C_mM^{m-2}$$
+ <p>for \(m\ge3\) and sufficiently large \(M\).</p>
+ <p>The base case follows by choosing \(M\) sufficiently large to control the finitely many coefficients with \(3\le m\le2n+2\), which are uniformly bounded on \(I\).</p>
+ <p>For the inductive step, we use the recurrence relations to estimate \(w_{m+1}\) and then \(z_{m+1}\). Since \(m+1-k\ge(m+1)/2\) for \(m\ge2n+2\), the denominators compensate for the derivative factors in the convolution sums. The Catalan convolution identity</p>
+ $$\sum_{j=0}^m\mathcal C_j\mathcal C_{m-j}=\mathcal C_{m+1}$$
+ <p>then allows us to bound the nonlinear terms. Separating the low-order terms and applying the inductive hypothesis to the remaining terms yields</p>
+ $$|w_{m+1}|+|z_{m+1}|+\sum_{\circ\in\{W,Z\}}\left(|d_{\circ,m+1}|+|n_{\circ,m+1}|\right)\lesssim\mathcal C_{m+3}M^{m-2}.$$
+ <p>Since \(\mathcal C_{m+3}\le16\mathcal C_{m+1}\), choosing \(M\) sufficiently large closes the induction.</p>
+ <p>Finally, using \(\mathcal C_m\le4^m\), we obtain</p>
+ $$|w_m|+|z_m|\le4^mM^{m-2},$$
+ <p>which establishes the desired factorial bound and hence a positive radius of convergence.</p>
+ <p>Since each Taylor coefficient depends continuously on \(r\in I\) and the coefficient bound is uniform on \(I\), uniform convergence on compact subsets of \(|\xi|&lt;1/C\) gives continuous dependence of the local analytic profile on \(r\).<span style="float:right">∎</span></p>
+
+ <h3>Behavior near resonant parameters</h3>
+ <p>Although the Taylor series converge for noninteger \(k\), the recurrence becomes singular as \(k\) approaches an integer \(n\).</p>
+ <div class="box">
+ <p><b>Corollary.</b> As \(k\to n\), for \(m\ge2\),</p>
+ $$|W_m|\lesssim_m1+|k-n|^{-\left\lfloor\frac{m-2}{n-1}\right\rfloor},$$
+ $$|Z_m|\lesssim_m1+|k-n|^{-\left\lfloor\frac{m-1}{n-1}\right\rfloor}.$$
+ </div>
+ <p><b>Proof.</b> For \(m&lt;n\), the denominators remain bounded away from zero, so the coefficients remain bounded. At \(m=n\), the recurrence for \(W_n\) remains nonsingular, whereas the recurrence for \(Z_n\) introduces a factor of \((n-k)^{-1}\). Consequently,</p>
+ $$W_n=O(1),\qquad Z_n=O(|k-n|^{-1}).$$
+ <p>For \(m>n\), the estimates follow inductively by tracking the powers of \(|k-n|^{-1}\) introduced through the nonlinear products in the recurrence, using</p>
+ $$\lfloor a\rfloor+\lfloor b\rfloor\le\lfloor a+b\rfloor.$$
+ <p>These estimates characterize the possible singular growth of the Taylor coefficients near resonant parameters.<span style="float:right">∎</span></p>
+
+ <h3>Conclusion</h3>
+ <p>The local analytic construction provides the foundation for the Taylor coefficient estimates developed on this website. By combining Catalan normalization, rigorous interval arithmetic, and inductive arguments, we obtain sharper control of the higher-order coefficients. These estimates are then used to establish the validity of the near barrier and its intersection with the far barrier, illustrating how local information at the sonic point can be used to control the global behavior of the self-similar profile.</p>
+ <p>A more detailed treatment of the estimates, proofs, and computational verification is available in the accompanying <a href="writing-sample.pdf" target="_blank" rel="noopener">writing sample (PDF)</a>.</p>
 </div></section>
 
 </main>
