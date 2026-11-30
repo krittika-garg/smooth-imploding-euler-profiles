@@ -608,7 +608,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  </ol>
  <p>Consequently, the far barrier prevents the profile from crossing it from above on the intervals \((0,t^{\rm in})\) and \((t^{\rm out},1)\).</p>
  </div>
- <p>Since the far barrier is a polynomial of fixed degree, its validity can be established through a finite computation followed by a continuity argument.</p>
+ <button class="proof-btn" type="button" aria-expanded="false" data-target="proofFarBarrier">Show proof</button>
+ <div id="proofFarBarrier" class="proofbody" hidden><p>Since the far barrier is a polynomial of fixed degree, its validity can be established through a finite computation followed by a continuity argument.</p>
  <p>The agreement with the Taylor expansion at \(P_s\) gives</p>
  $$P^{\rm fl}(0)=(P^{\rm fl})'(0)=(P^{\rm fl})''(0)=0.$$
  <p>At \(P_\infty\), we also have</p>
@@ -624,20 +625,21 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <p>for some coefficient \(D_{Z,3}^{\rm fl}\).</p>
  <p>At \(r=r^*\), this quadratic has two distinct roots \(t^{\rm in},t^{\rm out}\in(0,1)\). These roots persist for \(r\) sufficiently close to \(r^*\), and</p>
  $$D_Z(b^{\rm fl}(t))>0\quad\text{for}\quad t\in(0,t^{\rm in})\cup(t^{\rm out},1].$$
- <p>The portion of the far barrier between these two roots is replaced by a segment of the sonic locus \(D_Z=0\) when constructing the trapping region.</p>
+ <p>The portion of the far barrier between these two roots is replaced by a segment of the sonic locus \(D_Z=0\) when constructing the trapping region.</p></div>
 
  <h3 style="margin-top:28px">The profile starts on the correct side of the near barrier</h3>
  <p><span class="tag t-o">BCGS</span>Before tracking the field along the near barrier, we need to know the solution starts on the right side of it in the first place:</p>
  <div class="box">
  <p><b>Proposition.</b> The smooth solution \((W,Z)\) agrees with the near barrier \(b_n^{\rm nl}\) to order \(n\) at \(P_s\), and lies above it just after: for the same value of \(W\), its \(Z\)-coordinate is the larger one.</p>
  </div>
- <p><b>Proof.</b> Since the smooth solution and the near barrier agree up to order \(n\), the first term where they differ is \(\tfrac{t^{n+1}}{(n+1)!}(W_{n+1},Z_{n+1})+O(t^{n+2})\). Its component normal to the common tangent \((W_1,Z_1)\) at \(P_s\) has sign \(-(W_1,Z_1)\wedge\tfrac{t^{n+1}}{(n+1)!}(W_{n+1},Z_{n+1})\) — positive meaning the solution sits above the tangent line there, negative meaning below — so it suffices to show</p>
+ <button class="proof-btn" type="button" aria-expanded="false" data-target="proofNearStart">Show proof</button>
+ <div id="proofNearStart" class="proofbody" hidden><p><b>Proof.</b> Since the smooth solution and the near barrier agree up to order \(n\), the first term where they differ is \(\tfrac{t^{n+1}}{(n+1)!}(W_{n+1},Z_{n+1})+O(t^{n+2})\). Its component normal to the common tangent \((W_1,Z_1)\) at \(P_s\) has sign \(-(W_1,Z_1)\wedge\tfrac{t^{n+1}}{(n+1)!}(W_{n+1},Z_{n+1})\) — positive meaning the solution sits above the tangent line there, negative meaning below — so it suffices to show</p>
  <div class="box">$$W_1Z_{n+1}-Z_1W_{n+1}<0.$$</div>
  <p>Combining the coupling bound with the consecutive-coefficient estimate, we obtain</p>
  <div class="box">$$\frac{|W_{n+1}|}{|Z_{n+1}|}\le\frac{4|k-n-1|}{(1-\delta)|C_*|(n+1)^2k}=O(n^{-3}).$$</div>
  <p>Since \(Z_1/W_1\) remains bounded as \(r\to r^*\), the contribution from \(W_{n+1}\) is negligible for sufficiently large \(n\). Consequently, the sign of</p>
  <div class="box">$$Z_{n+1}-\frac{Z_1}{W_1}W_{n+1}$$</div>
- <p>is determined by the sign of \(Z_{n+1}\), and hence is negative.</p>
+ <p>is determined by the sign of \(Z_{n+1}\), and hence is negative.</p></div>
 
  <h3 style="margin-top:28px">Validity of the near barrier</h3>
  <div class="box">
@@ -647,7 +649,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  $$P_n^{\rm nl}(s)>0,\qquad s\in(0,s_{\rm val}).$$
  <p>Consequently, within the region where \(D_W,D_Z>0\), the vector field prevents the profile from crossing the near barrier from above on this interval.</p>
  </div>
- <p>Unlike the far barrier, the near barrier is a polynomial of degree \(n\), where \(n\) becomes arbitrarily large as \(k\to\infty\). Establishing its validity therefore requires estimates that hold uniformly for sufficiently large \(n\). The barrier polynomial \(P_n^{\rm nl}\) has degree at most \(4n-1\), and each of its Taylor coefficients at \(s=0\) involves a convolution sum over quadruples of indices with a prescribed total. To control these sums, we introduce the discrepancy function \(\ell(i)=\min\{i,n-i\}\), which measures the distance of an index from the endpoints \(0\) and \(n\). Contributions with sufficiently large discrepancy are suppressed by a factor of \(n^{-10}\) or smaller, allowing us to focus on terms involving indices close to the endpoints. Introducing the modified binomial weights</p>
+ <button class="proof-btn" type="button" aria-expanded="false" data-target="proofNearBarrier">Show proof</button>
+ <div id="proofNearBarrier" class="proofbody" hidden><p>Unlike the far barrier, the near barrier is a polynomial of degree \(n\), where \(n\) becomes arbitrarily large as \(k\to\infty\). Establishing its validity therefore requires estimates that hold uniformly for sufficiently large \(n\). The barrier polynomial \(P_n^{\rm nl}\) has degree at most \(4n-1\), and each of its Taylor coefficients at \(s=0\) involves a convolution sum over quadruples of indices with a prescribed total. To control these sums, we introduce the discrepancy function \(\ell(i)=\min\{i,n-i\}\), which measures the distance of an index from the endpoints \(0\) and \(n\). Contributions with sufficiently large discrepancy are suppressed by a factor of \(n^{-10}\) or smaller, allowing us to focus on terms involving indices close to the endpoints. Introducing the modified binomial weights</p>
  $$\genfrac{[}{]}{0pt}{}{n}{a}=\binom{n}{a}\left(\frac{0.95}{1.05}\right)^{a(n-a)/n},$$
  <p>we obtain the following estimate for the coefficients of \(P_n^{\rm nl}\):</p>
  <div class="box">$$\frac{\partial_s^{i-1}P_n^{\rm nl}(0)}{(i-1)!}\ \lesssim\ i\left(\frac{|Z_n|}{n!}\right)^{i/n}\frac{(k-n)^{i/n-\lfloor i/n\rfloor}}{n^{\min\{7,\,\ell(i)\}}},\qquad i\le4n.$$</div>
@@ -663,7 +666,7 @@ P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\bigg[{}&\frac{D_{Z,2}}2\Big(
 \end{aligned}$$
  <p>By the definition of \(s_{\rm val}\), for \(s\in(0,s_{\rm val})\), the magnitude of the second leading term in the bracket is at most \(99/100\) of the first, before accounting for the relative error terms. For sufficiently large \(n\), the bracket therefore retains the sign of \(D_{Z,2}<0\). Since \(N_{W,0}<0\) and \(Z_n>0\), we conclude that</p>
  <div class="box">$$P_n^{\rm nl}(s)>0,\qquad s\in(0,s_{\rm val}),$$</div>
- <p>establishing the validity of the near barrier on this interval.</p>
+ <p>establishing the validity of the near barrier on this interval.</p></div>
 
  <h3 style="margin-top:28px">Intersection of the near and far barriers</h3>
  <div class="box">
@@ -671,7 +674,8 @@ P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\bigg[{}&\frac{D_{Z,2}}2\Big(
  $$b_n^{\rm nl}(s_{\rm int})=b^{\rm fl}(t_{\rm int}).$$
  <p>In particular, the near and far barriers intersect at a point distinct from \(P_s\), before the near barrier loses its established validity.</p>
  </div>
- <p><span class="tag t-o">BCGS</span>Write the far barrier implicitly, as the zero set of a polynomial \(B^{\rm fl}(W,Z)\) (a resultant, eliminating \(t\) from \(b^{\rm fl}(t)=(W,Z)\)) that is positive above the far barrier and negative below it. Composing with the near barrier gives a single scalar function \(f(s)=B^{\rm fl}(b_n^{\rm nl}(s))\), and an intersection of the two curves is exactly a zero of \(f\).</p>
+ <button class="proof-btn" type="button" aria-expanded="false" data-target="proofBarrierIntersection">Show proof</button>
+ <div id="proofBarrierIntersection" class="proofbody" hidden><p><span class="tag t-o">BCGS</span>Write the far barrier implicitly, as the zero set of a polynomial \(B^{\rm fl}(W,Z)\) (a resultant, eliminating \(t\) from \(b^{\rm fl}(t)=(W,Z)\)) that is positive above the far barrier and negative below it. Composing with the near barrier gives a single scalar function \(f(s)=B^{\rm fl}(b_n^{\rm nl}(s))\), and an intersection of the two curves is exactly a zero of \(f\).</p>
  <p>Since the two barriers agree through second order at \(P_s\), we have \(f(0)=f'(0)=f''(0)=0\). The first nonvanishing term in the Taylor expansion of \(f\) is therefore the cubic term \(a_3s^3\). A direct computation at \(r=r^*\) gives \(a_3<0\), and this sign persists by continuity for \(r\) sufficiently close to \(r^*\). The other leading contribution is of degree \(n\), with coefficient</p>
  $$a_n=\frac{Z_n}{n!}\partial_ZB^{\rm fl}(P_s)>0.$$
  <p>Using the discrepancy estimates introduced in the preceding section, we control the remaining terms relative to these two leading contributions.</p>
@@ -681,7 +685,7 @@ P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\bigg[{}&\frac{D_{Z,2}}2\Big(
  $$f(s_{\rm int})=B^{\rm fl}\big(b_n^{\rm nl}(s_{\rm int})\big)=0.$$
  <p>The growth estimates on \(Z_n\) established earlier imply that \(s_*&lt;s_{\rm val}\) for sufficiently large \(n\). Consequently,</p>
  <div class="box">$$0&lt;s_{\rm int}&lt;s_{\rm val},$$</div>
- <p>establishing that the two barriers intersect within the interval of validity of the near barrier.</p>
+ <p>establishing that the two barriers intersect within the interval of validity of the near barrier.</p></div>
 
  <h3 style="margin-top:28px">Continuation of the profile to \(P_\infty\)</h3>
  <div class="box">
