@@ -425,11 +425,10 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   $$\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}=\mathcal C_{n+1}.$$
   <p>Moreover, \(\frac{\mathcal C_{n+1}}{\mathcal C_n}=\frac{2(2n+1)}{n+2}\), and hence, for \(n\ge4\), \(3\mathcal C_n\le\mathcal C_{n+1}&lt;4\mathcal C_n\).</p>
   <p>Using the normalization \(Z_j=j!\,\mathcal C_j\widehat z_j\), we obtain</p>
-  <div class="box">$$\begin{aligned}
-  \sum_{j=0}^n\binom nj|Z_jZ_{n-j}|&=n!\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}|\widehat z_j\widehat z_{n-j}|\\
-  &\le n!\,\mathcal C_{n+1}\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|\\
-  &\le4n!\,\mathcal C_n\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|.
-  \end{aligned}$$</div>
+  <div class="box">$$
+  \sum_{j=0}^n\binom nj|Z_jZ_{n-j}|=n!\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}|\widehat z_j\widehat z_{n-j}|
+  \le4n!\,\mathcal C_n\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|.
+  $$</div>
   <p>Thus, after normalization, the problem of estimating the convolution sums reduces to controlling products of the normalized coefficients, without having to estimate the individual binomial factors. In the following section, we establish bounds on these products together with an approximate recurrence for \(\widehat z_n\), using rigorous interval arithmetic and induction.</p>
  </div>
 </div></section>
