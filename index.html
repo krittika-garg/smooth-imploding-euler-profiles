@@ -422,16 +422,9 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   <p>The quadratic structure of the recurrence relations gives rise to convolution sums of the form</p>
   $$\sum_{j=0}^n\binom nj Z_jZ_{n-j}.$$
   <p>To control these sums, we adapt a normalization introduced by Buckmaster and Chen, which exploits the convolution identity satisfied by the Catalan numbers.</p>
-  <p>We define the normalized Taylor coefficients by</p>
-  $$z_n:=\frac{Z_n}{n!},\qquad \widehat z_n:=\frac{z_n}{\mathcal C_n},$$
-  <p>where</p>
-  $$\mathcal C_n:=\frac{1}{n+1}\binom{2n}{n}$$
-  <p>denotes the \(n\)-th Catalan number. The Catalan numbers satisfy the convolution identity</p>
+  <p>We define the normalized Taylor coefficients by \(z_n:=\frac{Z_n}{n!}\), \(\widehat z_n:=\frac{z_n}{\mathcal C_n}\), where \(\mathcal C_n:=\frac{1}{n+1}\binom{2n}{n}\) denotes the \(n\)-th Catalan number. The Catalan numbers satisfy the convolution identity</p>
   $$\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}=\mathcal C_{n+1}.$$
-  <p>Moreover,</p>
-  $$\frac{\mathcal C_{n+1}}{\mathcal C_n}=\frac{2(2n+1)}{n+2},$$
-  <p>and hence, for \(n\ge4\),</p>
-  $$3\mathcal C_n\le\mathcal C_{n+1}&lt;4\mathcal C_n.$$
+  <p>Moreover, \(\frac{\mathcal C_{n+1}}{\mathcal C_n}=\frac{2(2n+1)}{n+2}\), and hence, for \(n\ge4\), \(3\mathcal C_n\le\mathcal C_{n+1}&lt;4\mathcal C_n\).</p>
   <p>Using the normalization \(Z_j=j!\,\mathcal C_j\widehat z_j\), we obtain</p>
   <div class="box">$$\begin{aligned}
   \sum_{j=0}^n\binom nj|Z_jZ_{n-j}|&=n!\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}|\widehat z_j\widehat z_{n-j}|\\
