@@ -99,7 +99,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   <h1>Taylor Coefficient Estimates for Self-Similar Imploding 3D Compressible Euler Flows</h1>
   <div class="meta">Krisha Garg · New York University · with mentor Prof. Tristan Buckmaster · γ = 7/5</div>
   <p>This talk is about smooth, self-similar imploding solutions to the three-dimensional isentropic compressible Euler equations for the physical adiabatic exponent \(\gamma=7/5\), following the construction of <a href="https://arxiv.org/abs/2208.09445" target="_blank" rel="noopener">Buckmaster, Cao-Labora, and Gómez-Serrano</a>. We'll focus on one part of that construction: showing a smooth solution exists all the way from the sonic point out to the far-field state. A central part of the proof is a set of bounds on the Taylor coefficients of the solution near the sonic point, which the original paper gets through binomial estimates plus some additional machinery. We adapt a Catalan-type rescaling of the coefficients from <a href="https://arxiv.org/abs/2410.15619" target="_blank" rel="noopener">Buckmaster and Chen</a> to reduce that reliance on binomial estimates, by using rigorous interval arithmetic together with an inductive argument. We then carry the rest of the construction through on these new bounds, which simplifies part of what follows.</p>
-  <p>The full write-up is available as a <a href="writing-sample.pdf" target="_blank" rel="noopener">writing sample (PDF)</a>; this website exists alongside it to illustrate the same argument more directly, with live, interactive figures.</p>
+  <p>The full write-up is available as a <a href="writing-sample.pdf" target="_blank" rel="noopener">writing sample (PDF)</a>; this website exists alongside it to illustrate the same argument more directly, with live, interactive figures. AI tools were used to assist the development of this website.</p>
  </div>
 </header>
 
@@ -290,7 +290,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    <p>The factor \(m-k\) drives the behavior of the recurrence. When \(k\) is close to an integer \(n\), \(Z_n\) is of size \(|k-n|^{-1}\). Every later coefficient inherits this, so the series cannot be controlled with fixed constants. In particular, we have the bounds</p>
    <div class="box">$$|W_m|\lesssim_m1+|k-n|^{-\lfloor(m-2)/(n-1)\rfloor}$$
    $$|Z_m|\lesssim_m1+|k-n|^{-\lfloor(m-1)/(n-1)\rfloor}$$</div>
-   <p>So \(W_m=O(1)\) whenever \(m\le n\), and \(Z_m=O(1)\) whenever \(m&lt;n\). At \(m=n\) itself, \(Z_n=O(1+|k-n|^{-1})\), and its sign flips as \(k\) crosses \(n\). The proof of convergence of the Taylor series coefficients and these bounds is deferred to the "Local construction at the sonic point" section towards the end of the talk.</p>
+   <p>These estimates follow by induction on \(m\) using the recurrence relations above. For \(m&lt;n\), the denominators remain bounded away from zero as \(k\to n\). At \(m=n\), division by \(n-k\) introduces a singular factor of order \(|k-n|^{-1}\). For \(m>n\), the convolution structure of the recurrence propagates this singularity, with the floor-function bounds following from the inequality \(\lfloor a\rfloor+\lfloor b\rfloor\le\lfloor a+b\rfloor\).</p>
+   <p>In particular, \(W_m=O(1)\) for \(m\le n\) and \(Z_m=O(1)\) for \(m&lt;n\), while \(Z_n=O(|k-n|^{-1})\).</p>
   </div>
   <div>
    <div class="fig panel" style="padding:0"><svg id="svgCoef" role="img" aria-label="Magnitude of Taylor coefficients against n"></svg></div>
@@ -413,6 +414,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <h3>Definition of the barriers</h3>
  <p>The near barrier is given by the degree-\(n\) Taylor polynomial of the solution at \(P_s\):</p>
  <div class="box">$$b_n^{\rm nl}(s)=\sum_{j=0}^n\frac{s^j}{j!}\binom{W_j}{Z_j},\qquad n=\lfloor k\rfloor.$$</div>
+ <p>We will establish the validity of the near barrier on an interval \(s\in(0,s_{\rm val})\), where \(s_{\rm val}\) is determined below using the Taylor coefficient estimates.</p>
  <p>The far barrier is a cubic polynomial that agrees with the solution through second order at \(P_s\) and terminates at \(P_\infty=(0,0)\):</p>
  <div class="box">$$b^{\rm fl}(t)=P_s+v_1t+\frac{v_2}{2}t^2-\Big(P_s+v_1+\frac{v_2}{2}\Big)t^3,\qquad t\in[0,1],$$</div>
  <p>where \(v_i=(W_i,Z_i)\) for \(i=1,2\).</p>
@@ -492,6 +494,8 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <div class="box">$$P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,\frac{N_{W,0}D_{Z,2}}2\,s^{n+1}\Big(1+O(\tfrac1n)\Big)+n\left(\frac{Z_n}{n!}\right)^2\!\partial_ZD_Z\,N_{W,0}\,s^{2n-1}\Big(1+O(\tfrac1n)\Big).$$</div>
  <p>Factoring out the common term \(n\,\dfrac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\), we obtain</p>
  $$P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\left[\frac{D_{Z,2}}2\Big(1+O(\tfrac1n)\Big)+\frac{Z_n}{n!}\,\partial_ZD_Z\,s^{n-2}\Big(1+O(\tfrac1n)\Big)\right],$$
+ <p>To ensure that the first term in the bracket dominates the second, we define</p>
+ <div class="box">$$s_{\rm val}:=\left(\frac{99}{100}\frac{|D_{Z,2}|}{2\partial_ZD_Z}\frac{n!}{Z_n}\right)^{\frac1{n-2}}.$$</div>
  <p>By the definition of \(s_{\rm val}\), for \(s\in(0,s_{\rm val})\), the magnitude of the second leading term in the bracket is at most \(99/100\) of the first, before accounting for the relative error terms. For sufficiently large \(n\), the bracket therefore retains the sign of \(D_{Z,2}<0\). Since \(N_{W,0}<0\) and \(Z_n>0\), we conclude that</p>
  <div class="box">$$P_n^{\rm nl}(s)>0,\qquad s\in(0,s_{\rm val}),$$</div>
  <p>establishing the validity of the near barrier on this interval.</p>
@@ -529,32 +533,58 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 
 <section class="band" id="local"><div class="wrap">
  <h2>Local construction at the sonic point</h2>
- <p><span class="tag t-o">BCGS</span>Everything above — the recurrence, the resonance parameter \(k\), the whole barrier argument — rests on a local solution actually existing near \(P_s\) in the first place. That existence is background to this talk rather than part of its contribution, so it's collected here at the end.</p>
+ <p>Following Buckmaster, Cao-Labora, and Gómez-Serrano, we establish the local existence of an analytic profile through the sonic point \(P_s\). This construction provides the Taylor recurrence relations used throughout the preceding sections.</p>
 
- <h3>Pinning down the tangent direction</h3>
- <p>Sonic points of the system solve \(D_Z=N_Z=0\); for \(\gamma=7/5\) there are exactly two, \(P_s=(W_0,Z_0)\) and a second point \(\bar P_s\), and any solution joining \(P_0\) to \(P_\infty\) has to pass through one of them — it's \(P_s\) that the construction uses. Since \(D_W(P_s)\ne0\), the \(W\)-equation hands over \(W_1\) immediately:</p>
+ <h3>First-order expansion</h3>
+ <p>At the sonic point \(P_s=(W_0,Z_0)\), we have</p>
+ $$D_Z(P_s)=N_Z(P_s)=0,\qquad D_W(P_s)\ne0.$$
+ <p>By translation invariance of the autonomous system, we may assume that \(P_s\) is attained at \(\xi=0\). Evaluating the \(W\)-equation at \(P_s\) gives</p>
  $$W_1=\frac{N_W(P_s)}{D_W(P_s)}.$$
- <p>For \(Z_1\) both the numerator and denominator of the \(Z\)-equation vanish at \(P_s\), so L'Hôpital's rule applies instead: the derivative has to satisfy the quadratic \(\big(\nabla D_Z(P_s)\cdot(W_1,Z_1)\big)Z_1=\nabla N_Z(P_s)\cdot(W_1,Z_1)\), which has <em>two</em> roots. Each gives a candidate tangent direction at \(P_s\) — \(v_-=(W_1,Z_1)\) and \(v_+=(W_1,\hat Z_1)\) — and these turn out to be exactly the eigenvectors of the Jacobian of the desingularised system (the \(\psi\)-reparametrisation from the Outline) at \(P_s\):</p>
- $$J=\begin{pmatrix}N_W(P_s)\,\partial_WD_Z(P_s) & N_W(P_s)\,\partial_ZD_Z(P_s)\\ D_W(P_s)\,\partial_WN_Z(P_s) & D_W(P_s)\,\partial_ZN_Z(P_s)\end{pmatrix},$$
- <p>with eigenvalues \(\lambda_-=\tfrac{N_W(P_s)}{W_1}\big(\partial_WD_Z(P_s)W_1+\partial_ZD_Z(P_s)Z_1\big)\) and \(\lambda_+\) defined the same way with \(\hat Z_1\) in place of \(Z_1\). The resonance parameter is exactly their ratio, \(k=\lambda_+/\lambda_-\); unwinding it with the trace of \(J\) gives the closed form used above,</p>
- $$k(r)=-\frac{Z_1\,\partial_ZD_Z(P_s)-\partial_ZN_Z(P_s)}{D_{Z,1}},\qquad D_{Z,1}=\nabla D_Z(P_s)\cdot(W_1,Z_1).$$
- <p>That \(k\) is smooth and strictly increasing on \([1,r^*)\), with \(k(1)=1\) and \(k\to\infty\) as \(r\to r^*\), comes down to an explicit computation: the numerator of \(k\) stays positive throughout the interval, while the denominator \(D_{Z,1}\) is positive on \([1,r^*)\) and vanishes exactly at \(r^*\) (the strict-monotonicity step is checked by computer). So \(k\) is a bijection from \([1,r^*)\) onto \([1,+\infty)\) — which is exactly why every integer has a unique preimage \(r_j\), and why \(r\to r^*\) is the same limit as \(k\to\infty\).</p>
+ <p>To determine \(Z_1\), we differentiate the identity \(D_ZZ'=N_Z\) and evaluate it at \(\xi=0\), obtaining</p>
+ $$\big(\partial_WD_Z(P_s)W_1+\partial_ZD_Z(P_s)Z_1\big)Z_1=\partial_WN_Z(P_s)W_1+\partial_ZN_Z(P_s)Z_1.$$
+ <p>This is a quadratic equation in \(Z_1\), whose two roots determine the two possible tangent directions</p>
+ $$v_-=(W_1,Z_1),\qquad v_+=(W_1,\widehat Z_1).$$
+ <p>These directions correspond to the eigenvectors of the linearization of the desingularized system at \(P_s\). The construction proceeds along \(v_-\).</p>
+ <p>Let \(\lambda_-\) and \(\lambda_+\) denote the corresponding eigenvalues. Using the trace of the Jacobian, their ratio can be expressed as</p>
+ $$k(r)=\frac{\lambda_+}{\lambda_-}=\frac{\partial_ZN_Z(P_s)-Z_1\partial_ZD_Z(P_s)}{D_{Z,1}},$$
+ <p>where</p>
+ $$D_{Z,1}=\partial_WD_Z(P_s)W_1+\partial_ZD_Z(P_s)Z_1.$$
+ <p>For \(\gamma=7/5\), an explicit computation, together with a computer-assisted verification of strict monotonicity, establishes that \(k(r)\) is strictly increasing on \((1,r^*)\), with</p>
+ $$\lim_{r\to1^+}k(r)=1,\qquad\lim_{r\to(r^*)^-}k(r)=+\infty.$$
+ <p>Consequently, for every integer \(j>1\), there exists a unique parameter \(r_j\) such that \(k(r_j)=j\).</p>
 
- <h3>Where the small-divisor recurrence comes from</h3>
- <p>Multiply the \(W\)-equation by \(D_W\) and differentiate \(m-1\) times, then evaluate at \(\xi=0\) — the system is autonomous, so \(P_s\) can be placed there without loss of generality — and the Leibniz rule hands back the \(W_m\) recurrence directly. The \(Z\)-equation takes one more step, because \(D_Z\) itself vanishes at \(P_s\): differentiating it \(m\) times and evaluating at \(0\) leaves a term proportional to \(Z_m\) with no denominator at all. Subtracting off the part of that term that doesn't actually depend on \(D_Z\) — using the very quantity that defines \(k\) above — turns the leftover coefficient on the left-hand side into exactly \((m-k)D_{Z,1}\). That one algebraic step is where the small divisor in the recurrence comes from.</p>
+ <h3>Derivation of the Taylor recurrence relations</h3>
+ <p>We seek a local solution of the form</p>
+ $$W(\xi)=\sum_{m=0}^\infty\frac{W_m}{m!}\xi^m,\qquad Z(\xi)=\sum_{m=0}^\infty\frac{Z_m}{m!}\xi^m.$$
+ <p>Differentiating \(D_WW'=N_W\) a total of \(m-1\) times and evaluating at \(\xi=0\), the Leibniz rule gives</p>
+ $$D_{W,0}W_m=N_{W,m-1}-\sum_{j=0}^{m-2}\binom{m-1}{j}D_{W,m-1-j}W_{j+1}.$$
+ <p>Since \(D_{W,0}\ne0\), this determines \(W_m\) in terms of the lower-order coefficients.</p>
+ <p>For the \(Z\)-equation, the vanishing of \(D_Z\) at \(P_s\) requires differentiating \(D_ZZ'=N_Z\) a total of \(m\) times. Isolating the terms involving \(Z_m\) and using the expression for \(k(r)\), we obtain</p>
+ $$D_{Z,1}(m-k)Z_m=-\sum_{j=1}^{m-2}\binom mjD_{Z,m-j}Z_{j+1}+\big(N_{Z,m}-\partial_ZN_Z(P_s)Z_m\big)-Z_1W_m\partial_WD_Z(P_s).$$
+ <p>The right-hand side depends only on \(W_m\) and the coefficients of lower order. Thus, provided \(k\notin\mathbb N\), the two recurrences uniquely determine all Taylor coefficients successively.</p>
 
- <h3>Why the series converges at all</h3>
- <p>None of this is useful unless the resulting formal power series actually converges to a genuine solution near \(P_s\). The recurrence bounds each \(W_m\), \(Z_m\) by a convolution of earlier coefficients, so a short induction — using that the Catalan numbers satisfy \(\mathcal C_{i+1}\le4\mathcal C_i\) — shows</p>
- $$|W_i|+|Z_i|\le C^{i+1}i!$$
- <p>for some constant \(C\) depending on which interval \((r_n,r_{n+1})\) \(r\) sits in. That is exactly the growth rate of a function analytic on a disc of radius \(1/C\), so the Taylor series converges there and genuinely solves the ODE; the same estimate shows the coefficients — and hence the solution itself — vary continuously in \(r\) on any closed sub-interval of \((r_n,r_{n+1})\). That continuity is what lets every argument above get carried from the single value \(r=r^*\), checked once by rigorous interval arithmetic, out to every \(r\) nearby.</p>
- <p class="note">The same bound says precisely why control gets harder near the ends of \((r_n,r_{n+1})\): coefficients with index past \(n\) blow up in powers of \(|k-n|^{-1}\), the power growing with how far past \(n\) the index sits, while every coefficient at or before index \(n\) stays bounded as \(r\to r_n\). That is the small-divisor effect from the very first figure on this page, now pinned down exactly.</p>
+ <h3>Behavior of the coefficients near integer \(k\)</h3>
+ <p>The factor \(m-k\) in the recurrence for \(Z_m\) introduces a small divisor when \(k\) approaches an integer \(n\ge2\). Inductively estimating the recurrence relations gives</p>
+ $$|W_m|\lesssim_m1+|k-n|^{-\lfloor\frac{m-2}{n-1}\rfloor},\qquad|Z_m|\lesssim_m1+|k-n|^{-\lfloor\frac{m-1}{n-1}\rfloor}.$$
+ <p>In particular, as \(k\to n\),</p>
+ $$W_m=O(1),\qquad m\le n,\qquad\qquad Z_m=O(1),\qquad m&lt;n,$$
+ <p>while</p>
+ $$Z_n=O\big(|k-n|^{-1}\big).$$
+ <p>These estimates describe how the small-divisor singularity propagates through the higher-order coefficients.</p>
+
+ <h3>Convergence of the Taylor series</h3>
+ <p>It remains to establish that the formal Taylor series defines a genuine local solution.</p>
+ <p>For noninteger \(k\), a majorant argument based on the Catalan convolution identity yields a constant \(C>0\) such that</p>
+ $$|W_m|+|Z_m|\le C^{m+1}m!.$$
+ <p>Consequently, the Taylor series converge absolutely for \(|\xi|&lt;C^{-1}\). Substitution into the equations with denominators cleared establishes the existence of a local analytic solution through \(P_s\).</p>
+ <p>Moreover, the coefficient bounds can be made uniform on compact subintervals of \((r_n,r_{n+1})\), yielding continuous dependence of the local profile on the parameter \(r\).</p>
+ <p>This completes the local analytic construction underlying the Taylor coefficient estimates and the subsequent barrier argument.</p>
 </div></section>
 
 </main>
 
 <footer class="band" style="border-top:1px solid var(--line)"><div class="wrap">
  <p>Based on the construction of Buckmaster, Cao-Labora and Gómez-Serrano, and the Catalan normalisation of Buckmaster and Chen. Full statements and references are in the accompanying writing sample.</p>
- <p>The figures are computed in your browser in double precision, straight from the recurrences above. They illustrate the argument and are not part of any proof. The rigorous base case uses interval arithmetic at \(r=r^*\).</p>
 </div></footer>
 
 <script>
