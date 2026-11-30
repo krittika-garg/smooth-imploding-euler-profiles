@@ -130,6 +130,21 @@ section.band .wrap.wide > .grid2 + .prose {
   .band {padding-left:16px;padding-right:16px}
   .box {padding:12px 14px}
 }
+
+/* Align article text with the plots/controls in every wide section.
+   The previous 900px centered prose inside a 1200px grid caused the
+   abrupt 150px horizontal jump visible between text and figures. */
+section.band .wrap.wide {
+  max-width:1050px;
+}
+section.band .wrap.wide > .prose,
+section.band .wrap.wide > h2,
+section.band .wrap.wide > h3 {
+  max-width:100%;
+  width:100%;
+  margin-left:0;
+  margin-right:0;
+}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'ams'},svg:{fontCache:'global'},options:{skipHtmlTags:['script','style','textarea','svg','canvas']}};
