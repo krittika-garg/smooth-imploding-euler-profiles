@@ -145,6 +145,22 @@ section.band .wrap.wide > h3 {
   margin-left:0;
   margin-right:0;
 }
+
+/* One shared outer reading width for *all* sections, whether a section
+   contains a full-width proof, an equation, or a split interactive figure. */
+.wrap,
+.wrap.wide,
+section.band .wrap.wide {
+  width:100%;
+  max-width:1050px;
+  margin-inline:auto;
+}
+.prose,
+section.band .wrap.wide > .prose {
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+}
 </style>
 <script>
 window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'ams'},svg:{fontCache:'global'},options:{skipHtmlTags:['script','style','textarea','svg','canvas']}};
