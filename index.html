@@ -175,9 +175,15 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 </div></section>
 
 <section class="band" id="directions"><div class="wrap">
- <h2>Try the two sonic directions</h2>
- <p>There are two choices of tangent at \(P_s\): \(v_+\) and \(v_-\). Taking \(v_+\), it turns out to be impossible to join \(P_0\) to \(P_\infty\) by a smooth solution at all — a global solution still exists, but only by introducing a discontinuity like a shock, which allows one to jump from one point of the phase portrait to another. Thus we follow Buckmaster, Cao-Labora, and Gómez-Serrano and take the \(v_-\) direction. However, even in this case, for a regular \(r\), the existence of the solution might not be possible: the trajectory can hit \(D=0\) somewhere other than \(P_s\) and stop there. They show that for every \(\gamma>1\), there is a parameter \(r^{(3)}(\gamma)\in(r_3(\gamma),r_4(\gamma))\) for which a smooth solution connecting \(P_0\) and \(P_\infty\) exists. For \(\gamma=7/5\) specifically, they go further: this holds for every sufficiently large odd \(n\), for some \(r^{(n)}\in(r_n,r_{n+1})\) (\(r_j\) is defined in "Local construction near the sonic point" below). We focus on this \(\gamma=7/5\) case.</p>
- <p class="note">On the graph below, you can trace branches for either direction and see what happens; the result shown is for the value of \(r\) at which a smooth solution exists.</p>
+ <h2>Choice of tangent direction at the sonic point</h2>
+ <p>At the sonic point \(P_s\), there are two possible tangent directions, \(v_+\) and \(v_-\), corresponding to the eigenvectors of the linearized desingularized system. Along \(v_+\), a smooth connection between \(P_0\) and \(P_\infty\) is not possible; a global connection instead requires introducing a discontinuity, such as a shock. We therefore follow Buckmaster, Cao-Labora, and Gómez-Serrano and consider the \(v_-\) direction.</p>
+ <p>Even along \(v_-\), a global smooth solution need not exist for an arbitrary choice of \(r\), since the trajectory may encounter the singular set \(D=0\) at a point other than \(P_s\).</p>
+ <p>The authors establish that for every \(\gamma>1\), there exists a parameter</p>
+ $$r^{(3)}(\gamma)\in(r_3(\gamma),r_4(\gamma))$$
+ <p>for which a smooth solution connecting \(P_0\) and \(P_\infty\) exists. For \(\gamma=7/5\), they further establish the existence of such a solution for every sufficiently large odd integer \(n\), at some parameter</p>
+ $$r^{(n)}\in(r_n,r_{n+1}),$$
+ <p>where the parameters \(r_j\) are defined in the section <a href="#local">Local construction at the sonic point</a>. The remainder of this website focuses on the case \(\gamma=7/5\).</p>
+ <p class="note">The interactive phase portrait below illustrates the trajectories emanating from \(P_s\) along the two tangent directions. The parameter \(r\) is fixed at a value for which a global smooth solution exists along \(v_-\). Select either direction to trace the corresponding branches and compare their global behavior.</p>
  <div class="hgrid" style="grid-template-columns:minmax(0,8fr) minmax(0,4fr)">
   <div class="fig tall plate" style="min-height:min(620px,75vh)"><canvas id="cvDir" role="img" aria-label="Trajectories through the sonic point along v minus or v plus"></canvas></div>
   <div>
@@ -249,7 +255,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    <div>
     <p>The continuation of the smooth profile from \(P_s\) to \(P_\infty\) relies on two barriers: a near barrier, obtained by truncating the Taylor expansion at \(P_s\), and a far barrier, given by a cubic polynomial. Together, these barriers form the lower boundary of a trapping region, while simpler curves provide the upper boundary.</p>
     <p>Since the near barrier agrees with the smooth profile through order \(n\), the two curves are nearly indistinguishable in a neighborhood of \(P_s\). However, the Taylor coefficient estimates ensure that the profile initially lies above the near barrier. Although the vector field is nearly tangent to the barrier in this neighborhood, it points into the trapping region, preventing the profile from crossing the barrier from above.</p>
-    <p>Once the two barriers intersect within their intervals of validity, they can be combined to construct a trapping region that allows the profile to be continued toward \(P_\infty\).</p>
+    <p>Once the two barriers intersect within their respective intervals of validity, they can be combined with the upper boundary curves to construct a trapping region within which the profile can be continued toward \(P_\infty\).</p>
    </div>
    <div>
     <div class="fig tall plate"><canvas id="cvOutBar" role="img" aria-label="Near and far barriers with the vector field and the true profile trapped between them"></canvas></div>
@@ -276,38 +282,56 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 </div></section>
 
 <section class="band" id="taylor"><div class="wrap">
- <h2>A Frobenius-type recurrence with a small divisor</h2>
+ <h2>Taylor recurrence relations and the small divisor</h2>
  <div class="grid2">
   <div>
-   <p>Write \(W=\sum W_n\xi^n/n!\) and \(Z=\sum Z_n\xi^n/n!\). Since \(D_W,D_Z\) are affine, their Taylor coefficients are simply a linear functional of each order: \(D_{\circ,n}=\nabla D_\circ\cdot(W_n,Z_n)\) for \(n\ge1\), with \(D_{\circ,0}=D_\circ(P_s)\).</p>
-   <p>\(N_W,N_Z\), on the other hand, are quadratic, so differentiating \(n\) times instead picks up a convolution of the lower orders through the constant Hessian:</p>
-   <div class="box">$$N_{\circ,n}=\left.\nabla N_\circ\right|_{P_s}\cdot(W_n,Z_n)+\sum_{j=1}^{n-1}\binom{n-1}{j-1}(W_{n-j},Z_{n-j})\,(HN_\circ)\,(W_j,Z_j)^\top,\qquad n\ge1,$$</div>
-   <p>with \(N_{\circ,0}=N_\circ(P_s)\). Substituting these into the ODE and matching powers of \(\xi\) gives, for \(m\ge2\),</p>
+   <p>We seek a local analytic solution near the sonic point \(P_s\) in the form</p>
+   $$W(\xi)=\sum_{n=0}^\infty\frac{W_n}{n!}\xi^n,\qquad Z(\xi)=\sum_{n=0}^\infty\frac{Z_n}{n!}\xi^n.$$
+   <p>Since \(D_W\) and \(D_Z\) are affine functions of \(W\) and \(Z\), their Taylor coefficients satisfy</p>
+   $$D_{\bullet,n}=\nabla D_\bullet\cdot(W_n,Z_n),\qquad n\ge1,$$
+   <p>with \(D_{\bullet,0}=D_\bullet(P_s)\).</p>
+   <p>Similarly, since \(N_W\) and \(N_Z\) are quadratic, their Taylor coefficients can be expressed in terms of their gradients and constant Hessians:</p>
+   <div class="box">$$N_{\bullet,n}=\nabla N_\bullet(P_s)\cdot(W_n,Z_n)+\sum_{j=1}^{n-1}\binom{n-1}{j-1}(W_{n-j},Z_{n-j})\cdot(HN_\bullet)(W_j,Z_j)^\top,$$</div>
+   <p>for \(n\ge1\), with \(N_{\bullet,0}=N_\bullet(P_s)\).</p>
+   <p>Substituting these expansions into the profile equations and matching coefficients yields the following recurrence relations for \(m\ge2\):</p>
    <div class="box">
-   $$D_{W,0}W_m=N_{W,m-1}-\sum_{j=0}^{m-2}\binom{m-1}{j}D_{W,m-1-j}W_{j+1}$$
-   $$D_{Z,1}\,(m-k)\,Z_m=-\sum_{j=1}^{m-2}\binom{m}{j}D_{Z,m-j}Z_{j+1}+\big(N_{Z,m}-\partial_ZN_Z(P_s)Z_m\big)-Z_1W_m\,\partial_WD_Z(P_s)$$
+   $$D_{W,0}W_m=N_{W,m-1}-\sum_{j=0}^{m-2}\binom{m-1}{j}D_{W,m-1-j}W_{j+1},$$
+   $$D_{Z,1}(m-k)Z_m=-\sum_{j=1}^{m-2}\binom mjD_{Z,m-j}Z_{j+1}+\big(N_{Z,m}-\partial_ZN_Z(P_s)Z_m\big)-Z_1W_m\partial_WD_Z(P_s).$$
    </div>
-   <p>The factor \(m-k\) drives the behavior of the recurrence. When \(k\) is close to an integer \(n\), \(Z_n\) is of size \(|k-n|^{-1}\). Every later coefficient inherits this, so the series cannot be controlled with fixed constants. In particular, we have the bounds</p>
-   <div class="box">$$|W_m|\lesssim_m1+|k-n|^{-\lfloor(m-2)/(n-1)\rfloor}$$
-   $$|Z_m|\lesssim_m1+|k-n|^{-\lfloor(m-1)/(n-1)\rfloor}$$</div>
-   <p>These estimates follow by induction on \(m\) using the recurrence relations above. For \(m&lt;n\), the denominators remain bounded away from zero as \(k\to n\). At \(m=n\), division by \(n-k\) introduces a singular factor of order \(|k-n|^{-1}\). For \(m>n\), the convolution structure of the recurrence propagates this singularity, with the floor-function bounds following from the inequality \(\lfloor a\rfloor+\lfloor b\rfloor\le\lfloor a+b\rfloor\).</p>
-   <p>In particular, \(W_m=O(1)\) for \(m\le n\) and \(Z_m=O(1)\) for \(m&lt;n\), while \(Z_n=O(|k-n|^{-1})\).</p>
+   <p>The first recurrence determines \(W_m\) from the lower-order coefficients, while the second determines \(Z_m\) once \(W_m\) is known.</p>
+   <p>The factor \(m-k\) in the second recurrence introduces a small divisor when \(k\) approaches an integer \(n\). The resulting singular behavior of \(Z_n\) propagates through the higher-order coefficients via the nonlinear recurrence relations. More precisely, for \(m\ge2\), we have</p>
+   <div class="box">$$|W_m|\lesssim_m1+|k-n|^{-\lfloor(m-2)/(n-1)\rfloor},$$
+   $$|Z_m|\lesssim_m1+|k-n|^{-\lfloor(m-1)/(n-1)\rfloor}.$$</div>
+   <p>In particular, as \(k\to n\), the coefficients \(W_m\) for \(m\le n\) and \(Z_m\) for \(m&lt;n\) remain bounded, while</p>
+   $$|Z_n|\lesssim_n|k-n|^{-1}.$$
+   <p>The derivation of these recurrence relations, the proof of the coefficient bounds, and the convergence of the Taylor series are deferred to the section <a href="#local">Local construction at the sonic point</a>.</p>
   </div>
   <div>
    <div class="fig panel" style="padding:0"><svg id="svgCoef" role="img" aria-label="Magnitude of Taylor coefficients against n"></svg></div>
    <div class="legend"><span><i class="sw" style="background:var(--coral)"></i>filled dot: coefficient &gt; 0</span><span>hollow dot: &lt; 0</span></div>
-   <p class="note">The figure illustrates the growth of the Taylor coefficients for \(1\le n\le17\,500\). Even after division by \(n!\), the coefficients exhibit substantial growth. This motivates a further normalization using Catalan numbers, which allows us to exploit the convolution structure of the recurrence.</p>
+   <p class="note">The figure illustrates the growth of the Taylor coefficients for \(1\le n\le17\,500\). Even after division by \(n!\), the coefficients exhibit substantial growth. The quadratic convolution structure of the recurrence motivates a further normalization using Catalan numbers, which we introduce in the following section.</p>
   </div>
  </div>
 </div></section>
 
 <section class="band" id="catalan"><div class="wrap">
   <h2>Catalan normalization</h2>
-  <p>The recurrence relations involve quadratic convolution sums of the form \(\sum_j\binom{n}{j}Z_jZ_{n-j}\). To obtain sharper control of these sums, we adapt a normalization introduced by Buckmaster and Chen, exploiting the convolution identity satisfied by the Catalan numbers.</p>
-  $$z_n=\frac{Z_n}{n!},\qquad \widehat z_n=\frac{z_n}{\mathcal C_n},\qquad \mathcal C_n=\frac{1}{n+1}\binom{2n}{n}.$$
-  <p>The Catalan numbers satisfy the convolution identity \(\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}=\mathcal C_{n+1}\). Moreover, \(\dfrac{\mathcal C_{n+1}}{\mathcal C_n}=\dfrac{2(2n+1)}{n+2}\), so that \(3\mathcal C_n\le\mathcal C_{n+1}<4\mathcal C_n\) for \(n\ge4\). Consequently,</p>
-  <div class="box">$$\sum_{j=0}^n\binom nj|Z_jZ_{n-j}|\le n!\,\mathcal C_{n+1}\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|\le4n!\,\mathcal C_n\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|.$$</div>
-  <p>The Catalan weights thus provide direct control of the combinatorial part of the convolution. The remaining task is to establish suitable bounds on products of the normalized coefficients. We develop these bounds through a combination of rigorous interval arithmetic and induction in the following section.</p>
+  <p>The quadratic structure of the recurrence relations gives rise to convolution sums of the form</p>
+  $$\sum_{j=0}^n\binom nj Z_jZ_{n-j}.$$
+  <p>To control these sums, we adapt a normalization introduced by Buckmaster and Chen, which exploits the convolution identity satisfied by the Catalan numbers.</p>
+  <p>We define the normalized Taylor coefficients by</p>
+  $$z_n:=\frac{Z_n}{n!},\qquad \widehat z_n:=\frac{z_n}{\mathcal C_n},$$
+  <p>where</p>
+  $$\mathcal C_n:=\frac{1}{n+1}\binom{2n}{n}$$
+  <p>denotes the \(n\)-th Catalan number. The Catalan numbers satisfy the convolution identity</p>
+  $$\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}=\mathcal C_{n+1}.$$
+  <p>Moreover,</p>
+  $$\frac{\mathcal C_{n+1}}{\mathcal C_n}=\frac{2(2n+1)}{n+2},$$
+  <p>and hence, for \(n\ge4\),</p>
+  $$3\mathcal C_n\le\mathcal C_{n+1}&lt;4\mathcal C_n.$$
+  <p>Using the normalization \(Z_j=j!\,\mathcal C_j\widehat z_j\), we obtain</p>
+  <div class="box">$$\sum_{j=0}^n\binom nj|Z_jZ_{n-j}|=n!\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}|\widehat z_j\widehat z_{n-j}|\le n!\,\mathcal C_{n+1}\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|\le4n!\,\mathcal C_n\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|.$$</div>
+  <p>Thus, after normalization, the problem of estimating the convolution sums reduces to controlling products of the normalized coefficients, without having to estimate the individual binomial factors. In the following section, we establish bounds on these products together with an approximate recurrence for \(\widehat z_n\), using rigorous interval arithmetic and induction.</p>
 </div></section>
 
 <section class="band" id="estimates"><div class="wrap">
@@ -334,6 +358,30 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    $$\left(\frac1{j_0+\ell_0}\right)^{\ell_0}\frac1{M_1}\frac{(9/5)^{j_0}}{3j_0^{1/2}}>1.$$
    </div>
    <p>Part (a) alone is the base case the main induction above needs. Parts (b) and (c) are extra: they separately supply the base case for the product-comparison lemma below.</p>
+  </div>
+  <div>
+   <div class="tabs" role="group" aria-label="Which estimate">
+    <button data-t="bounds" aria-pressed="false">Coefficient bounds</button>
+    <button data-t="wz" aria-pressed="false">W–Z coupling</button>
+    <button data-t="prod" aria-pressed="true">Products</button>
+   </div>
+   <div id="estPanel">
+    <div class="fig panel" style="padding:0"><svg id="svgEst" role="img" aria-label="Numerical check of the inductive estimates"></svg></div>
+    <p class="read" id="estRead"></p>
+    <p class="note" id="estNote"></p>
+   </div>
+   <div id="boundsPanel" hidden>
+    <div class="fig panel" style="padding:0;min-height:300px"><svg id="svgZr" role="img" aria-label="Normalised coefficients with the lower and upper bounds from the lemma"></svg></div>
+    <div class="legend"><span><i class="sw" style="background:var(--blue)"></i>upper \((1+\widehat\delta)\tfrac{C_*}{4}\,n\,\widehat z_{n-1}\)</span><span><i class="sw" style="background:var(--coral)"></i>\(\widehat z_n\)</span><span><i class="sw" style="background:var(--aqua)"></i>lower \((1-\widehat\delta)\tfrac{C_*}{4}\,n\,\widehat z_{n-1}\)</span></div>
+    <p class="note">The figure compares the computed normalized Taylor coefficients for \(10\,000\le n\le17\,000\) with the bounds predicted by the approximate recurrence in the limit \(r\to r^*\). Displayed in absolute values:</p>
+    <div class="box">$$(1-\widehat\delta)\frac{|C_*|n}4\,|\widehat z_{n-1}|\le|\widehat z_n|\le(1+\widehat\delta)\frac{|C_*|n}4\,|\widehat z_{n-1}|.$$</div>
+    <p class="note">The three curves are nearly indistinguishable on the logarithmic scale because the normalized coefficients grow by several thousand orders of magnitude over the displayed range. The following figure magnifies the relative differences between the computed coefficients and their theoretical bounds.</p>
+    <h3 style="margin-top:14px">Relative error in the approximate recurrence</h3>
+    <div class="fig panel" style="padding:0;min-height:260px"><svg id="svgZl" role="img" aria-label="Upper and lower bounds as a percentage distance from the coefficient"></svg></div>
+   </div>
+  </div>
+ </div>
+ <div>
    <p><b>Proof of finite base case.</b> Everything here is checked by rigorous interval arithmetic at \(r=r^*\). We fix \(\ell_0=1\) and choose \(n_0\) large enough that the monotonicity and the limiting ratio law start holding; we then choose \(j_0\) large enough that (c) starts holding; with \(j_0,\ell_0\) fixed, (b) then holds for any \(n_1-N\) past a threshold depending only on \(j_0,\ell_0\), so we take \(N\) large enough and \(n_1\) large enough past that. In practice \(n_0=600\,000\) is far larger than the lemma actually needs — it's set that large only to simplify the induction proving the main lemma.<span style="float:right">∎</span></p>
    <p>To close the induction, we need sharper control of the individual products appearing in the convolution sums. Following Buckmaster and Chen, we establish a product comparison estimate that captures the decay of these products away from the endpoints of the convolution.</p>
    <p><span class="tag t-a">adapted</span><b>A product comparison</b>, from Buckmaster and Chen:</p>
@@ -361,28 +409,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    <button class="proof-btn" type="button" aria-expanded="false" data-target="proofProd">Show proof</button>
    <div id="proofProd" class="proofbody" hidden><p><b>Proof.</b> Writing \(q_i=|\widehat z_i/\widehat z_{i-1}|\), the ratio law bounds \(q_i\) above and below by a multiple of \(i\kappa/|\kappa-i|\). For \(3\le j\le n/2\), the product-comparison lemma already gives \(|\widehat z_j\widehat z_{n-j-1}|\le M\,2^{-(j-1)}|\widehat z_{n-1}|\) with \(M=\max\{|\widehat z_1|,1\}\le\overline C_1\); dividing by \(|\widehat z_n|=q_n|\widehat z_{n-1}|\) and bounding \(q_{n-j}/q_n\) by a fixed constant (valid since \(n-j\ge n/2\ge n_0\) and \(n<\kappa+2\)) absorbs the \(2^{-(j-1)}\) decay and lands comfortably under \(\overline C_1\). For \(j=1,2\), the ratio law applied directly instead gives \(|\widehat z_1\widehat z_{n-1}|/|\widehat z_n|\le|\widehat z_1|/(an)\) and \(|\widehat z_2\widehat z_{n-2}|/|\widehat z_n|\le|\widehat z_2|/(a^2n(n-1))\), where \(a=(1-\widehat\delta)|C_*|/4\); both shrink below \(\overline C_1\) once \(n\) is large, since \(\widehat z_1,\widehat z_2\) stay bounded as \(r\to r^*\). The case \(j=0\) is immediate from \(|\widehat z_0|\le\overline C_1\). Together these close the induction for \(n\ge n_1\); the finite verification above already covers \(n\le n_1\).</p></div>
    <p>This completes the induction and establishes all the estimates in the main lemma. We next translate these bounds on the normalized coefficients into estimates on the original Taylor coefficients \(Z_n\), which will be used in the construction of the near barrier.</p>
-  </div>
-  <div>
-   <div class="tabs" role="group" aria-label="Which estimate">
-    <button data-t="bounds" aria-pressed="false">Coefficient bounds</button>
-    <button data-t="wz" aria-pressed="false">W–Z coupling</button>
-    <button data-t="prod" aria-pressed="true">Products</button>
-   </div>
-   <div id="estPanel">
-    <div class="fig panel" style="padding:0"><svg id="svgEst" role="img" aria-label="Numerical check of the inductive estimates"></svg></div>
-    <p class="read" id="estRead"></p>
-    <p class="note" id="estNote"></p>
-   </div>
-   <div id="boundsPanel" hidden>
-    <div class="fig panel" style="padding:0;min-height:300px"><svg id="svgZr" role="img" aria-label="Normalised coefficients with the lower and upper bounds from the lemma"></svg></div>
-    <div class="legend"><span><i class="sw" style="background:var(--blue)"></i>upper \((1+\widehat\delta)\tfrac{C_*}{4}\,n\,\widehat z_{n-1}\)</span><span><i class="sw" style="background:var(--coral)"></i>\(\widehat z_n\)</span><span><i class="sw" style="background:var(--aqua)"></i>lower \((1-\widehat\delta)\tfrac{C_*}{4}\,n\,\widehat z_{n-1}\)</span></div>
-    <p class="note">The figure compares the computed normalized Taylor coefficients for \(10\,000\le n\le17\,000\) with the bounds predicted by the approximate recurrence in the limit \(r\to r^*\). Displayed in absolute values:</p>
-    <div class="box">$$(1-\widehat\delta)\frac{|C_*|n}4\,|\widehat z_{n-1}|\le|\widehat z_n|\le(1+\widehat\delta)\frac{|C_*|n}4\,|\widehat z_{n-1}|.$$</div>
-    <p class="note">The three curves are nearly indistinguishable on the logarithmic scale because the normalized coefficients grow by several thousand orders of magnitude over the displayed range. The following figure magnifies the relative differences between the computed coefficients and their theoretical bounds.</p>
-    <h3 style="margin-top:14px">Relative error in the approximate recurrence</h3>
-    <div class="fig panel" style="padding:0;min-height:260px"><svg id="svgZl" role="img" aria-label="Upper and lower bounds as a percentage distance from the coefficient"></svg></div>
-   </div>
-  </div>
  </div>
 </div></section>
 
@@ -456,6 +482,15 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  </div>
 
  <h3 style="margin-top:28px">Validity of the far barrier</h3>
+ <div class="box">
+ <p><b>Proposition.</b> Let \(\gamma=7/5\) and \(r&lt;r^*\) be sufficiently close to \(r^*\). Then the far barrier \(b^{\rm fl}(t)\) satisfies:</p>
+ <ol>
+  <li>\(P^{\rm fl}(t)>0\) for every \(t\in(0,1)\).</li>
+  <li>\(D_W(b^{\rm fl}(t))>0\) for every \(t\in[0,1]\).</li>
+  <li>There exist precisely two parameters \(0<t^{\rm in}<t^{\rm out}<1\) at which \(D_Z(b^{\rm fl}(t))=0\), and \(D_Z(b^{\rm fl}(t))>0\) for \(t\in(0,t^{\rm in})\cup(t^{\rm out},1]\).</li>
+ </ol>
+ <p>Consequently, the far barrier prevents the profile from crossing it from above on the intervals \((0,t^{\rm in})\) and \((t^{\rm out},1)\).</p>
+ </div>
  <p>Since the far barrier is a polynomial of fixed degree, its validity can be established through a finite computation followed by a continuity argument.</p>
  <p>The agreement with the Taylor expansion at \(P_s\) gives</p>
  $$P^{\rm fl}(0)=(P^{\rm fl})'(0)=(P^{\rm fl})''(0)=0.$$
@@ -476,7 +511,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 
  <h3 style="margin-top:28px">The profile starts on the correct side of the near barrier</h3>
  <p><span class="tag t-o">BCGS</span>Before tracking the field along the near barrier, we need to know the solution starts on the right side of it in the first place:</p>
- <div class="box">The smooth solution \((W,Z)\) agrees with the near barrier \(b_n^{\rm nl}\) to order \(n\) at \(P_s\), and lies above it just after: for the same value of \(W\), its \(Z\)-coordinate is the larger one.</div>
+ <div class="box"><b>Proposition:</b> The smooth solution \((W,Z)\) agrees with the near barrier \(b_n^{\rm nl}\) to order \(n\) at \(P_s\), and lies above it just after: for the same value of \(W\), its \(Z\)-coordinate is the larger one.</div>
  <p><b>Proof.</b> Since the smooth solution and the near barrier agree up to order \(n\), the first term where they differ is \(\tfrac{t^{n+1}}{(n+1)!}(W_{n+1},Z_{n+1})+O(t^{n+2})\). Its component normal to the common tangent \((W_1,Z_1)\) at \(P_s\) has sign \(-(W_1,Z_1)\wedge\tfrac{t^{n+1}}{(n+1)!}(W_{n+1},Z_{n+1})\) — positive meaning the solution sits above the tangent line there, negative meaning below — so it suffices to show</p>
  <div class="box">$$W_1Z_{n+1}-Z_1W_{n+1}<0.$$</div>
  <p>Combining the coupling bound with the consecutive-coefficient estimate, we obtain</p>
@@ -485,7 +520,14 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <div class="box">$$Z_{n+1}-\frac{Z_1}{W_1}W_{n+1}$$</div>
  <p>is determined by the sign of \(Z_{n+1}\), and hence is negative.</p>
 
- <h3 style="margin-top:28px">Why the near barrier holds on \((0,s_{\rm val})\)</h3>
+ <h3 style="margin-top:28px">Validity of the near barrier</h3>
+ <div class="box">
+ <p><b>Proposition.</b> Let \(\gamma=7/5\), \(n\) be a sufficiently large odd integer, and \(r\in(r_n,r_{n+1})\). Define</p>
+ $$s_{\rm val}:=\left(\frac{99}{100}\frac{|D_{Z,2}|}{2\partial_ZD_Z}\frac{n!}{Z_n}\right)^{\frac1{n-2}}.$$
+ <p>Then the near barrier satisfies</p>
+ $$P_n^{\rm nl}(s)>0,\qquad s\in(0,s_{\rm val}).$$
+ <p>Consequently, within the region where \(D_W,D_Z>0\), the vector field prevents the profile from crossing the near barrier from above on this interval.</p>
+ </div>
  <p>Unlike the far barrier, the near barrier is a polynomial of degree \(n\), where \(n\) becomes arbitrarily large as \(k\to\infty\). Establishing its validity therefore requires estimates that hold uniformly for sufficiently large \(n\). The barrier polynomial \(P_n^{\rm nl}\) has degree at most \(4n-1\), and each of its Taylor coefficients at \(s=0\) involves a convolution sum over quadruples of indices with a prescribed total. To control these sums, we introduce the discrepancy function \(\ell(i)=\min\{i,n-i\}\), which measures the distance of an index from the endpoints \(0\) and \(n\). Contributions with sufficiently large discrepancy are suppressed by a factor of \(n^{-10}\) or smaller, allowing us to focus on terms involving indices close to the endpoints. Introducing the modified binomial weights</p>
  $$\genfrac{[}{]}{0pt}{}{n}{a}=\binom{n}{a}\left(\frac{0.95}{1.05}\right)^{a(n-a)/n},$$
  <p>we obtain the following estimate for the coefficients of \(P_n^{\rm nl}\):</p>
@@ -494,13 +536,16 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <div class="box">$$P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,\frac{N_{W,0}D_{Z,2}}2\,s^{n+1}\Big(1+O(\tfrac1n)\Big)+n\left(\frac{Z_n}{n!}\right)^2\!\partial_ZD_Z\,N_{W,0}\,s^{2n-1}\Big(1+O(\tfrac1n)\Big).$$</div>
  <p>Factoring out the common term \(n\,\dfrac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\), we obtain</p>
  $$P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\left[\frac{D_{Z,2}}2\Big(1+O(\tfrac1n)\Big)+\frac{Z_n}{n!}\,\partial_ZD_Z\,s^{n-2}\Big(1+O(\tfrac1n)\Big)\right],$$
- <p>To ensure that the first term in the bracket dominates the second, we define</p>
- <div class="box">$$s_{\rm val}:=\left(\frac{99}{100}\frac{|D_{Z,2}|}{2\partial_ZD_Z}\frac{n!}{Z_n}\right)^{\frac1{n-2}}.$$</div>
  <p>By the definition of \(s_{\rm val}\), for \(s\in(0,s_{\rm val})\), the magnitude of the second leading term in the bracket is at most \(99/100\) of the first, before accounting for the relative error terms. For sufficiently large \(n\), the bracket therefore retains the sign of \(D_{Z,2}<0\). Since \(N_{W,0}<0\) and \(Z_n>0\), we conclude that</p>
  <div class="box">$$P_n^{\rm nl}(s)>0,\qquad s\in(0,s_{\rm val}),$$</div>
  <p>establishing the validity of the near barrier on this interval.</p>
 
- <h3 style="margin-top:28px">Why the two barriers meet</h3>
+ <h3 style="margin-top:28px">Intersection of the near and far barriers</h3>
+ <div class="box">
+ <p><b>Proposition.</b> Let \(\gamma=7/5\), \(n\) be a sufficiently large odd integer, and \(r\in(r_n,r_{n+1})\). Then there exist parameters \(s_{\rm int}\in(0,s_{\rm val})\) and \(t_{\rm int}\in(0,1)\) such that</p>
+ $$b_n^{\rm nl}(s_{\rm int})=b^{\rm fl}(t_{\rm int}).$$
+ <p>In particular, the near and far barriers intersect at a point distinct from \(P_s\), before the near barrier loses its established validity.</p>
+ </div>
  <p><span class="tag t-o">BCGS</span>Write the far barrier implicitly, as the zero set of a polynomial \(B^{\rm fl}(W,Z)\) (a resultant, eliminating \(t\) from \(b^{\rm fl}(t)=(W,Z)\)) that is positive above the far barrier and negative below it. Composing with the near barrier gives a single scalar function \(f(s)=B^{\rm fl}(b_n^{\rm nl}(s))\), and an intersection of the two curves is exactly a zero of \(f\).</p>
  <p>Since the two barriers agree through second order at \(P_s\), we have \(f(0)=f'(0)=f''(0)=0\). The first nonvanishing term in the Taylor expansion of \(f\) is therefore the cubic term \(a_3s^3\). A direct computation at \(r=r^*\) gives \(a_3<0\), and this sign persists by continuity for \(r\) sufficiently close to \(r^*\). The other leading contribution is of degree \(n\), with coefficient</p>
  $$a_n=\frac{Z_n}{n!}\partial_ZB^{\rm fl}(P_s)>0.$$
@@ -513,7 +558,11 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <div class="box">$$0&lt;s_{\rm int}&lt;s_{\rm val},$$</div>
  <p>establishing that the two barriers intersect within the interval of validity of the near barrier.</p>
 
- <h3 style="margin-top:28px">Finishing the proof: continuation to \(P_\infty\)</h3>
+ <h3 style="margin-top:28px">Continuation of the profile to \(P_\infty\)</h3>
+ <div class="box">
+ <p><b>Proposition.</b> Let \(\gamma=7/5\), \(n\) be a sufficiently large odd integer, and \(r\in(r_n,r_{n+1})\). Then the local analytic profile constructed along the \(v_-\) direction at \(P_s\) extends smoothly to all \(\xi>0\), with</p>
+ $$\lim_{\xi\to\infty}(W(\xi),Z(\xi))=P_\infty=(0,0).$$
+ </div>
  <div class="grid2">
   <div>
    <p>We now construct a trapping region \(\mathcal T\) using the near and far barriers. Starting at \(P_s\), its lower boundary follows the near barrier up to the intersection point, then the far barrier up to its first intersection with the sonic locus \(D_Z=0\). Between the two intersections of the far barrier with \(D_Z=0\), the boundary follows the sonic locus itself. Beyond the second intersection, it follows the far barrier to \(P_\infty\). The region is enclosed by the diagonal \(W=Z\) and the line \(W=W_0\), as illustrated in the figure below.</p>
