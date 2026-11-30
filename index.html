@@ -494,12 +494,13 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    <p>The exponential decay in the distance from the endpoints, combined with the Catalan convolution identity, allows us to control the convolution sums arising in the recurrence.</p>
    <p><span class="tag t-n">this work</span><b>Comparison of \(W_i\) and \(Z_i\).</b> Closing the induction also needs a direct comparison between \(W_i\) and \(Z_i\) at the <i>same</i> index, in addition to the one-step-shifted bound above. Assuming the inductive hypothesis up to \(n-1\),</p>
    <div class="box">$$|W_i|\le2|Z_i|,\qquad i\le n-1.$$</div>
-   <p><b>Proof.</b> For \(i\le n_0\) this is checked directly by interval arithmetic. For \(n_0&lt;i\le n-1\), the \(W\)/\(Z\) coupling bound and the ratio law give</p>
+   <button class="proof-btn" type="button" aria-expanded="false" data-target="proofWZComparison">Show proof</button>
+   <div id="proofWZComparison" class="proofbody" hidden><p><b>Proof.</b> For \(i\le n_0\) this is checked directly by interval arithmetic. For \(n_0&lt;i\le n-1\), the \(W\)/\(Z\) coupling bound and the ratio law give</p>
    <div class="box">$$\begin{aligned}
    \left|\frac{W_i}{Z_i}\right|&\le4\left|\frac{Z_{i-1}}{Z_i}\right|=4\frac{\mathcal C_{i-1}}{i\,\mathcal C_i}\left|\frac{\widehat z_{i-1}}{\widehat z_i}\right|\\
    &\le4\frac{\mathcal C_{i-1}}{i\,\mathcal C_i}\left|\frac{4(\kappa-i)}{C_*i\kappa(1-\widehat\delta)}\right|=16\,\frac{i+1}{4i-2}\left|\frac{1}{C_*i^2(1-\widehat\delta)}\right|\le2.
    \end{aligned}$$</div>
-   <p>The second-to-last step uses the Catalan ratio \(\mathcal C_{i-1}/\mathcal C_i=(i+1)/(4i-2)\); the last uses \(i&lt;k+1\) together with the known value of \(C_*\).</p>
+   <p>The second-to-last step uses the Catalan ratio \(\mathcal C_{i-1}/\mathcal C_i=(i+1)/(4i-2)\); the last uses \(i&lt;k+1\) together with the known value of \(C_*\).</p></div>
    <p><span class="tag t-o">BCGS</span><b>Closing the induction for the \(W\) recurrence.</b> Assuming every bound holds up to \(n-1\), the recurrence splits \(D_{W,0}W_n\) into four pieces:</p>
    <div class="box">$$\begin{aligned}
    D_{W,0}W_n={}&\underbrace{(\partial_ZN_W(P_s)-W_1\partial_ZD_W)Z_{n-1}}_{I}+\underbrace{N_{W,n-1}-\partial_ZN_W(P_s)Z_{n-1}}_{II}\\
