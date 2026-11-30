@@ -383,6 +383,14 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    <p>Since \(D_W\) and \(D_Z\) are affine functions of \(W\) and \(Z\), their Taylor coefficients satisfy</p>
    $$D_{\bullet,n}=\nabla D_\bullet\cdot(W_n,Z_n),\qquad n\ge1,$$
    <p>with \(D_{\bullet,0}=D_\bullet(P_s)\).</p>
+  </div>
+  <div>
+   <div class="fig panel" style="padding:0"><svg id="svgCoef" role="img" aria-label="Magnitude of Taylor coefficients against n"></svg></div>
+   <div class="legend"><span><i class="sw" style="background:var(--coral)"></i>filled dot: coefficient &gt; 0</span><span>hollow dot: &lt; 0</span></div>
+   <p class="note">The figure illustrates the growth of the Taylor coefficients for \(1\le n\le17\,500\). Even after division by \(n!\), the coefficients exhibit substantial growth. The quadratic convolution structure of the recurrence motivates a further normalization using Catalan numbers, which we introduce in the following section.</p>
+  </div>
+ </div>
+ <div class="prose">
    <p>Similarly, since \(N_W\) and \(N_Z\) are quadratic, their Taylor coefficients can be expressed in terms of their gradients and constant Hessians:</p>
    <div class="box">$$\begin{aligned}
    N_{\bullet,n}={}&\nabla N_\bullet(P_s)\cdot(W_n,Z_n)\\
@@ -404,12 +412,6 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    <p>In particular, as \(k\to n\), the coefficients \(W_m\) for \(m\le n\) and \(Z_m\) for \(m&lt;n\) remain bounded, while</p>
    $$|Z_n|\lesssim_n|k-n|^{-1}.$$
    <p>The derivation of these recurrence relations, the proof of the coefficient bounds, and the convergence of the Taylor series are deferred to the section <a href="#local">Local construction at the sonic point</a>.</p>
-  </div>
-  <div>
-   <div class="fig panel" style="padding:0"><svg id="svgCoef" role="img" aria-label="Magnitude of Taylor coefficients against n"></svg></div>
-   <div class="legend"><span><i class="sw" style="background:var(--coral)"></i>filled dot: coefficient &gt; 0</span><span>hollow dot: &lt; 0</span></div>
-   <p class="note">The figure illustrates the growth of the Taylor coefficients for \(1\le n\le17\,500\). Even after division by \(n!\), the coefficients exhibit substantial growth. The quadratic convolution structure of the recurrence motivates a further normalization using Catalan numbers, which we introduce in the following section.</p>
-  </div>
  </div>
 </div></section>
 
