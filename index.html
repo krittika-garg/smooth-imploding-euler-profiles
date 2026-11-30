@@ -732,9 +732,10 @@ P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\bigg[{}&\frac{D_{Z,2}}2\Big(
  $$k(1)=1,\qquad\lim_{r\to(r^*)^-}k(r)=+\infty.$$
  <p>Consequently, \(k\) defines a bijection between \([1,r^*)\) and \([1,\infty)\).</p>
  </div>
- <p><b>Proof.</b> The expression for \(k(r)\) follows from the eigenvalue and trace identities for the Jacobian at \(P_s\). Its limiting behavior follows from the equivalent expression</p>
+ <button class="proof-btn" type="button" aria-expanded="false" data-target="proofLocalEigenvalue">Show proof</button>
+ <div id="proofLocalEigenvalue" class="proofbody" hidden><p><b>Proof.</b> The expression for \(k(r)\) follows from the eigenvalue and trace identities for the Jacobian at \(P_s\). Its limiting behavior follows from the equivalent expression</p>
  $$k(r)=\frac{\nabla D_Z(P_s)\cdot v_+}{\nabla D_Z(P_s)\cdot v_-}.$$
- <p>The numerator remains positive as \(r\to r^*\), while the denominator tends to zero. Strict monotonicity is established through a computer-assisted computation.</p>
+ <p>The numerator remains positive as \(r\to r^*\), while the denominator tends to zero. Strict monotonicity is established through a computer-assisted computation.</p></div>
 
  <h3>Derivation of the Taylor recurrence relations</h3>
  <p>Having fixed the first-order coefficients, we seek a formal power-series solution</p>
@@ -756,7 +757,8 @@ P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\bigg[{}&\frac{D_{Z,2}}2\Big(
  $$|W_m|+|Z_m|\le C^{m+1}m!.$$
  <p>Consequently, the Taylor series converge for \(|\xi|&lt;1/C\) and define a local analytic profile that depends continuously on \(r\).</p>
  </div>
- <p><b>Proof.</b> We introduce the factorial-normalized coefficients</p>
+ <button class="proof-btn" type="button" aria-expanded="false" data-target="proofLocalConvergence">Show proof</button>
+ <div id="proofLocalConvergence" class="proofbody" hidden><p><b>Proof.</b> We introduce the factorial-normalized coefficients</p>
  $$w_m=\frac{W_m}{m!},\qquad z_m=\frac{Z_m}{m!},$$
  <p>and similarly define \(d_{\circ,m}\) and \(n_{\circ,m}\) for \(\circ\in\{W,Z\}\).</p>
  <p>Using the recurrence relations, we establish inductively that</p>
@@ -771,7 +773,7 @@ P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\bigg[{}&\frac{D_{Z,2}}2\Big(
  <p>Finally, using \(\mathcal C_m\le4^m\), we obtain</p>
  $$|w_m|+|z_m|\le4^mM^{m-2},$$
  <p>which establishes the desired factorial bound and hence a positive radius of convergence.</p>
- <p>Since each Taylor coefficient depends continuously on \(r\in I\) and the coefficient bound is uniform on \(I\), uniform convergence on compact subsets of \(|\xi|&lt;1/C\) gives continuous dependence of the local analytic profile on \(r\).<span style="float:right">∎</span></p>
+ <p>Since each Taylor coefficient depends continuously on \(r\in I\) and the coefficient bound is uniform on \(I\), uniform convergence on compact subsets of \(|\xi|&lt;1/C\) gives continuous dependence of the local analytic profile on \(r\).<span style="float:right">∎</span></p></div>
 
  <h3>Behavior near resonant parameters</h3>
  <p>Although the Taylor series converge for noninteger \(k\), the recurrence becomes singular as \(k\) approaches an integer \(n\).</p>
@@ -780,11 +782,12 @@ P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\bigg[{}&\frac{D_{Z,2}}2\Big(
  $$|W_m|\lesssim_m1+|k-n|^{-\left\lfloor\frac{m-2}{n-1}\right\rfloor},$$
  $$|Z_m|\lesssim_m1+|k-n|^{-\left\lfloor\frac{m-1}{n-1}\right\rfloor}.$$
  </div>
- <p><b>Proof.</b> For \(m&lt;n\), the denominators remain bounded away from zero, so the coefficients remain bounded. At \(m=n\), the recurrence for \(W_n\) remains nonsingular, whereas the recurrence for \(Z_n\) introduces a factor of \((n-k)^{-1}\). Consequently,</p>
+ <button class="proof-btn" type="button" aria-expanded="false" data-target="proofLocalResonance">Show proof</button>
+ <div id="proofLocalResonance" class="proofbody" hidden><p><b>Proof.</b> For \(m&lt;n\), the denominators remain bounded away from zero, so the coefficients remain bounded. At \(m=n\), the recurrence for \(W_n\) remains nonsingular, whereas the recurrence for \(Z_n\) introduces a factor of \((n-k)^{-1}\). Consequently,</p>
  $$W_n=O(1),\qquad Z_n=O(|k-n|^{-1}).$$
  <p>For \(m>n\), the estimates follow inductively by tracking the powers of \(|k-n|^{-1}\) introduced through the nonlinear products in the recurrence, using</p>
  $$\lfloor a\rfloor+\lfloor b\rfloor\le\lfloor a+b\rfloor.$$
- <p>These estimates characterize the possible singular growth of the Taylor coefficients near resonant parameters.<span style="float:right">∎</span></p>
+ <p>These estimates characterize the possible singular growth of the Taylor coefficients near resonant parameters.<span style="float:right">∎</span></p></div>
 
  <h3>Conclusion</h3>
  <p>The local analytic construction provides the foundation for the Taylor coefficient estimates developed on this website. By combining Catalan normalization, rigorous interval arithmetic, and inductive arguments, we obtain sharper control of the higher-order coefficients. These estimates are then used to establish the validity of the near barrier and its intersection with the far barrier, illustrating how local information at the sonic point can be used to control the global behavior of the self-similar profile.</p>
