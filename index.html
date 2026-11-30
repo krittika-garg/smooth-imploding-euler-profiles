@@ -121,6 +121,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <div class="prose">
   <h2>Setting up the equation</h2>
   <p>We study the construction of smooth self-similar imploding solutions to the 3D compressible Euler equations:</p>
+  <div class="box">
   \begin{equation}
   \begin{cases}
   \partial_t(\rho u)+\operatorname{div}(\rho u\otimes u)+\nabla p(\rho)=0,\\
@@ -128,8 +129,10 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   \end{cases}
   \label{eq:1.1}
   \end{equation}
+  </div>
   <p>where \(u\) is the velocity, \(\rho\) the density, and we have ideal gas law \(p(\rho)=\frac{1}{\gamma}\rho^\gamma\) for \(\gamma>1\). The first equation in \eqref{eq:1.1} expresses conservation of momentum, while the second expresses conservation of mass.</p>
   <p>Before delving further, let us write \eqref{eq:1.1} in its isentropic, radial form:</p>
+  <div class="box">
   \begin{equation}
   \begin{cases}
   \displaystyle\partial_t u+u\,\partial_R u+\frac{1}{\gamma\rho}\,\partial_R\!\left(\rho^\gamma\right)=0,\\[2mm]
@@ -137,7 +140,9 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   \end{cases}
   \label{eq:1.3}
   \end{equation}
+  </div>
   <p>We let \(\sigma=\frac1\alpha\rho^\alpha\) denote the rescaled sound speed, where \(\alpha=\frac{\gamma-1}{2}\), and make the following self-similar ansatz:</p>
+  <div class="box">
   \begin{equation}
   \begin{cases}
   \displaystyle u(R,t)=r^{-1}\frac{R}{T-t}\,U\!\left(\log\Big(\frac{R}{(T-t)^{1/r}}\Big)\right),\\[2mm]
@@ -145,11 +150,14 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   \end{cases}
   \label{eq:1.4}
   \end{equation}
+  </div>
   <p>where \(r\) is a self-similar scaling parameter to be determined. Then, substituting \eqref{eq:1.4} into \eqref{eq:1.3} gives us equations of the form</p>
+  <div class="box">
   \begin{equation}
   \frac{dU}{d\xi}=\frac{N_U(U,S)}{D(U,S)},\qquad \frac{dS}{d\xi}=\frac{N_S(U,S)}{D(U,S)},
   \label{eq:1.5}
   \end{equation}
+  </div>
   <p>where \(\xi=\log\!\left(\dfrac{R}{(T-t)^{1/r}}\right)\).</p>
  </div>
 </div></section>
@@ -179,6 +187,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 </div></section>
 
 <section class="band" id="directions"><div class="wrap wide">
+ <div class="prose">
  <h2>Choice of tangent direction at the sonic point</h2>
  <p>At the sonic point \(P_s\), there are two possible tangent directions, \(v_+\) and \(v_-\), corresponding to the eigenvectors of the linearized desingularized system. Along \(v_+\), a smooth connection between \(P_0\) and \(P_\infty\) is not possible; a global connection instead requires introducing a discontinuity, such as a shock. We therefore follow Buckmaster, Cao-Labora, and Gómez-Serrano and consider the \(v_-\) direction.</p>
  <p>Even along \(v_-\), a global smooth solution need not exist for an arbitrary choice of \(r\), since the trajectory may encounter the singular set \(D=0\) at a point other than \(P_s\).</p>
@@ -188,6 +197,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  $$r^{(n)}\in(r_n,r_{n+1}),$$
  <p>where the parameters \(r_j\) are defined in the section <a href="#local">Local construction at the sonic point</a>. The remainder of this website focuses on the case \(\gamma=7/5\).</p>
  <p class="note">The interactive phase portrait below illustrates the trajectories emanating from \(P_s\) along the two tangent directions. The parameter \(r\) is fixed at a value for which a global smooth solution exists along \(v_-\). Select either direction to trace the corresponding branches and compare their global behavior.</p>
+ </div>
  <div class="hgrid" style="grid-template-columns:minmax(0,8fr) minmax(0,4fr)">
   <div class="fig tall plate" style="min-height:min(620px,75vh)"><canvas id="cvDir" role="img" aria-label="Trajectories through the sonic point along v minus or v plus"></canvas></div>
   <div>
@@ -202,8 +212,10 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    <label class="ctl"><input type="checkbox" id="dField" checked> field</label>
   </div>
  </div>
+ <div class="prose">
  <p id="dirNote" style="margin-top:14px"></p>
  <p class="note">Coordinates: \(U=\tfrac12(W+Z)\) and \(S=\sqrt\alpha\,\tfrac12(W-Z)\), shown as \(X=U/(1+|U|)\) and \(Y=S/(1+S)\). In these coordinates the sonic lines are \(S=\pm(1+U)/\sqrt\alpha\). The \(v_-\) branches are the smooth Taylor solution continued numerically in both directions. The \(v_+\) branches start a distance \(10^{-4}\) from \(P_s\) along \(v_+\); because \(v_+\) is the fast direction, that trajectory is unique and the start is stable.</p>
+ </div>
 </div></section>
 
 <section class="band" id="riemann"><div class="wrap">
@@ -299,12 +311,18 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    $$D_{\bullet,n}=\nabla D_\bullet\cdot(W_n,Z_n),\qquad n\ge1,$$
    <p>with \(D_{\bullet,0}=D_\bullet(P_s)\).</p>
    <p>Similarly, since \(N_W\) and \(N_Z\) are quadratic, their Taylor coefficients can be expressed in terms of their gradients and constant Hessians:</p>
-   <div class="box">$$N_{\bullet,n}=\nabla N_\bullet(P_s)\cdot(W_n,Z_n)+\sum_{j=1}^{n-1}\binom{n-1}{j-1}(W_{n-j},Z_{n-j})\cdot(HN_\bullet)(W_j,Z_j)^\top,$$</div>
+   <div class="box">$$\begin{aligned}
+   N_{\bullet,n}={}&\nabla N_\bullet(P_s)\cdot(W_n,Z_n)\\
+   &+\sum_{j=1}^{n-1}\binom{n-1}{j-1}(W_{n-j},Z_{n-j})\cdot(HN_\bullet)(W_j,Z_j)^\top,
+   \end{aligned}$$</div>
    <p>for \(n\ge1\), with \(N_{\bullet,0}=N_\bullet(P_s)\).</p>
    <p>Substituting these expansions into the profile equations and matching coefficients yields the following recurrence relations for \(m\ge2\):</p>
    <div class="box">
-   $$D_{W,0}W_m=N_{W,m-1}-\sum_{j=0}^{m-2}\binom{m-1}{j}D_{W,m-1-j}W_{j+1},$$
-   $$D_{Z,1}(m-k)Z_m=-\sum_{j=1}^{m-2}\binom mjD_{Z,m-j}Z_{j+1}+\big(N_{Z,m}-\partial_ZN_Z(P_s)Z_m\big)-Z_1W_m\partial_WD_Z(P_s).$$
+   $$\begin{aligned}
+   D_{W,0}W_m&=N_{W,m-1}-\sum_{j=0}^{m-2}\binom{m-1}{j}D_{W,m-1-j}W_{j+1},\\[6pt]
+   D_{Z,1}(m-k)Z_m={}&-\sum_{j=1}^{m-2}\binom mjD_{Z,m-j}Z_{j+1}\\
+   &+\big(N_{Z,m}-\partial_ZN_Z(P_s)Z_m\big)-Z_1W_m\partial_WD_Z(P_s).
+   \end{aligned}$$
    </div>
    <p>The first recurrence determines \(W_m\) from the lower-order coefficients, while the second determines \(Z_m\) once \(W_m\) is known.</p>
    <p>The factor \(m-k\) in the second recurrence introduces a small divisor when \(k\) approaches an integer \(n\). The resulting singular behavior of \(Z_n\) propagates through the higher-order coefficients via the nonlinear recurrence relations. More precisely, for \(m\ge2\), we have</p>
@@ -339,7 +357,11 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
   <p>and hence, for \(n\ge4\),</p>
   $$3\mathcal C_n\le\mathcal C_{n+1}&lt;4\mathcal C_n.$$
   <p>Using the normalization \(Z_j=j!\,\mathcal C_j\widehat z_j\), we obtain</p>
-  <div class="box">$$\sum_{j=0}^n\binom nj|Z_jZ_{n-j}|=n!\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}|\widehat z_j\widehat z_{n-j}|\le n!\,\mathcal C_{n+1}\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|\le4n!\,\mathcal C_n\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|.$$</div>
+  <div class="box">$$\begin{aligned}
+  \sum_{j=0}^n\binom nj|Z_jZ_{n-j}|&=n!\sum_{j=0}^n\mathcal C_j\mathcal C_{n-j}|\widehat z_j\widehat z_{n-j}|\\
+  &\le n!\,\mathcal C_{n+1}\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|\\
+  &\le4n!\,\mathcal C_n\max_{0\le j\le n}|\widehat z_j\widehat z_{n-j}|.
+  \end{aligned}$$</div>
   <p>Thus, after normalization, the problem of estimating the convolution sums reduces to controlling products of the normalized coefficients, without having to estimate the individual binomial factors. In the following section, we establish bounds on these products together with an approximate recurrence for \(\widehat z_n\), using rigorous interval arithmetic and induction.</p>
  </div>
 </div></section>
@@ -351,8 +373,13 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    <p>Our goal is to establish an approximate recurrence for the normalized coefficients \(\widehat z_n\). To control the remaining terms in the recurrence, we also need bounds on the products of the normalized coefficients and on the coupling between the \(W\) and \(Z\) coefficients. These estimates are established simultaneously by induction.</p>
    <p><strong>The main lemma:</strong> there is \(\kappa_0\) such that for \(k=\kappa>\kappa_0\), \(\kappa\notin\mathbb Z\), and indices \(n<\kappa+2\), the following hold:</p>
    <div class="box">
-   $$|W_j|\le 4|Z_{j-1}|\ (1\le j),\qquad |\widehat z_j\widehat z_{n-j}|\le 49\,|\widehat z_n|\ (0\le j\le n),\qquad |\widehat z_{n-1}|<|\widehat z_n|\ (n\ge n_0),$$
-   $$\Big|\widehat z_n-\tfrac{C_*}{4}\tfrac{n\kappa}{\kappa-n}\widehat z_{n-1}\Big|\le 0.049\,\Big|\tfrac{C_*}{4}\tfrac{n\kappa}{\kappa-n}\widehat z_{n-1}\Big|\ (n\ge n_0),\qquad C_*=\lim_{r\to r^*}\frac{D_{Z,2}}{2kD_{Z,1}}\approx-0.0029851.$$
+   $$\begin{aligned}
+   &|W_j|\le4|Z_{j-1}|\quad(1\le j),\\
+   &|\widehat z_j\widehat z_{n-j}|\le49\,|\widehat z_n|\quad(0\le j\le n),\\
+   &|\widehat z_{n-1}|<|\widehat z_n|\quad(n\ge n_0),\\
+   &\Big|\widehat z_n-\tfrac{C_*}{4}\tfrac{n\kappa}{\kappa-n}\widehat z_{n-1}\Big|\le0.049\,\Big|\tfrac{C_*}{4}\tfrac{n\kappa}{\kappa-n}\widehat z_{n-1}\Big|\quad(n\ge n_0).
+   \end{aligned}$$
+   $$C_*=\lim_{r\to r^*}\frac{D_{Z,2}}{2kD_{Z,1}}\approx-0.0029851.$$
    </div>
    <p>The last estimate identifies the leading-order behavior of the normalized coefficients, while the preceding estimates provide the control needed to bound the remaining terms in the recurrence.</p>
    <p>The proof has three parts.</p>
@@ -401,14 +428,23 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
    <p><span class="tag t-n">this work</span><b>Comparison of \(W_i\) and \(Z_i\).</b> Closing the induction also needs a direct comparison between \(W_i\) and \(Z_i\) at the <i>same</i> index, in addition to the one-step-shifted bound above. Assuming the inductive hypothesis up to \(n-1\),</p>
    <div class="box">$$|W_i|\le2|Z_i|,\qquad i\le n-1.$$</div>
    <p><b>Proof.</b> For \(i\le n_0\) this is checked directly by interval arithmetic. For \(n_0&lt;i\le n-1\), the \(W\)/\(Z\) coupling bound and the ratio law give</p>
-   <div class="box">$$\left|\frac{W_i}{Z_i}\right|\le4\left|\frac{Z_{i-1}}{Z_i}\right|=4\frac{\mathcal C_{i-1}}{i\,\mathcal C_i}\left|\frac{\widehat z_{i-1}}{\widehat z_i}\right|\le4\frac{\mathcal C_{i-1}}{i\,\mathcal C_i}\left|\frac{4(\kappa-i)}{C_*i\kappa(1-\widehat\delta)}\right|=16\,\frac{i+1}{4i-2}\left|\frac{1}{C_*i^2(1-\widehat\delta)}\right|\le2.$$</div>
+   <div class="box">$$\begin{aligned}
+   \left|\frac{W_i}{Z_i}\right|&\le4\left|\frac{Z_{i-1}}{Z_i}\right|=4\frac{\mathcal C_{i-1}}{i\,\mathcal C_i}\left|\frac{\widehat z_{i-1}}{\widehat z_i}\right|\\
+   &\le4\frac{\mathcal C_{i-1}}{i\,\mathcal C_i}\left|\frac{4(\kappa-i)}{C_*i\kappa(1-\widehat\delta)}\right|=16\,\frac{i+1}{4i-2}\left|\frac{1}{C_*i^2(1-\widehat\delta)}\right|\le2.
+   \end{aligned}$$</div>
    <p>The second-to-last step uses the Catalan ratio \(\mathcal C_{i-1}/\mathcal C_i=(i+1)/(4i-2)\); the last uses \(i&lt;k+1\) together with the known value of \(C_*\).</p>
    <p><span class="tag t-o">BCGS</span><b>Closing the induction for the \(W\) recurrence.</b> Assuming every bound holds up to \(n-1\), the recurrence splits \(D_{W,0}W_n\) into four pieces:</p>
-   <div class="box">$$D_{W,0}W_n=\underbrace{(\partial_ZN_W(P_s)-W_1\partial_ZD_W)Z_{n-1}}_{I}+\underbrace{N_{W,n-1}-\partial_ZN_W(P_s)Z_{n-1}}_{II}-\underbrace{W_1\partial_WD_W\,W_{n-1}}_{III}-\underbrace{\sum_{j=1}^{n-2}\binom{n-1}{j}D_{W,n-1-j}W_{j+1}}_{IV}.$$</div>
+   <div class="box">$$\begin{aligned}
+   D_{W,0}W_n={}&\underbrace{(\partial_ZN_W(P_s)-W_1\partial_ZD_W)Z_{n-1}}_{I}+\underbrace{N_{W,n-1}-\partial_ZN_W(P_s)Z_{n-1}}_{II}\\
+   &-\underbrace{W_1\partial_WD_W\,W_{n-1}}_{III}-\underbrace{\sum_{j=1}^{n-2}\binom{n-1}{j}D_{W,n-1-j}W_{j+1}}_{IV}.
+   \end{aligned}$$</div>
    <button class="proof-btn" type="button" aria-expanded="false" data-target="proofW">Show proof</button>
    <div id="proofW" class="proofbody" hidden><p><b>Proof.</b> We bound the four terms \(I,II,III,IV\) that make up the right-hand side of the recurrence for \(W_n\), one at a time. The leading term \(I\) is bounded by observing its value at \(k=\infty\) and extending this to all sufficiently large \(k\) by continuity. This gives \(|I|\le\tfrac25|Z_{n-1}|\). \(II\) and \(IV\) reduce to a sum of products \(|Z_jZ_{n-1-j}|\) by the inductive hypothesis, and the product comparison lemma from the previous section turns each such sum into \(O\big((n-1)|Z_{n-2}|\big)\). To compare this against \(|Z_{n-1}|\) rather than \(|Z_{n-2}|\), we rewrite \(|Z_{n-2}|\) in terms of \(|Z_{n-1}|\) via the ratio law, leaving each of these two terms at \(O\big(|Z_{n-1}|/(n-1)\big)\) — concretely, each is below \(\tfrac{170000}{n-1}|Z_{n-1}|\). \(III\) is smaller still: the coupling bound gives \(|W_{n-1}|\le4|Z_{n-2}|\), and comparing \(|Z_{n-2}|\) against \(|Z_{n-1}|\) via the ratio law from the inductive hypothesis gives \(|W_{n-1}|=O\big(|Z_{n-1}|/(n-1)^2\big)\). More concretely, we get \(|III|\le\tfrac{450}{(n-1)^2}|Z_{n-1}|\). Summing all four terms together and using \(n-1\ge n_0\) gives \(|I|+|II|+|III|+|IV|\le|Z_{n-1}|\). Combined with \(D_{W,0}>\tfrac14\) for \(n\) large, this gives \(|W_n|\le4|Z_{n-1}|\), which is exactly what closes the induction for this recurrence.</p></div>
    <p><span class="tag t-o">BCGS</span><b>Closing the induction for the \(Z\) recurrence.</b> The same recurrence, split the same way, isolates a single leading term in \(Z_{n-1}\) plus three remainder pieces:</p>
-   <div class="box">$$Z_nD_{Z,1}(n-k)=-\frac{n(n-1)}2D_{Z,2}Z_{n-1}\underbrace{-\sum_{j=1}^{n-3}\binom{n}{j}D_{Z,n-j}Z_{j+1}}_{I}+\underbrace{\big(N_{Z,n}-\partial_ZN_Z(P_s)Z_n\big)}_{II}-\underbrace{Z_1W_n\partial_WD_Z(P_s)}_{III}.$$</div>
+   <div class="box">$$\begin{aligned}
+   Z_nD_{Z,1}(n-k)={}&-\frac{n(n-1)}2D_{Z,2}Z_{n-1}\underbrace{-\sum_{j=1}^{n-3}\binom{n}{j}D_{Z,n-j}Z_{j+1}}_{I}\\
+   &+\underbrace{\big(N_{Z,n}-\partial_ZN_Z(P_s)Z_n\big)}_{II}-\underbrace{Z_1W_n\partial_WD_Z(P_s)}_{III}.
+   \end{aligned}$$</div>
    <button class="proof-btn" type="button" aria-expanded="false" data-target="proofZ">Show proof</button>
    <div id="proofZ" class="proofbody" hidden><p><b>Proof.</b> We again bound the recurrence term by term, this time for \(Z_n\). \(I\) is the same kind of convolution as above: the \(W\)/\(Z\) coupling bound together with the product comparison lemma collapse it to \(O(n|Z_{n-1}|)\). This gives \(|I|\le1.52n|Z_{n-1}|\). For \(II\), using the same-index coupling bound \(|W_i|\le2|Z_i|\) for \(i\le n-1\) along with the inductive hypothesis splits it into a sum of products \(|Z_jZ_{n-j}|\). Bounding this using the product comparison lemma turns it into \(O(n|Z_{n-1}|)\). More concretely, we get \(|II|\le81n|Z_{n-1}|\). For \(III\), using the \(W\)/\(Z\) coupling bound along with bounds on the remaining coefficients of \(III\) directly gives \(|III|\le\tfrac35|Z_{n-1}|\). Summing all three against the leading term gives \(\big|Z_nD_{Z,1}(n-k)+\tfrac{n(n-1)}2D_{Z,2}Z_{n-1}\big|\le85n\,|Z_{n-1}|\). This recovers the ratio law with \(\widehat\delta=0.049\), comfortably inside what was assumed.</p></div>
    <p><span class="tag t-o">BCGS</span><b>Closing the induction for monotonicity.</b> The ratio law itself, rewritten from the bound just closed, reads</p>
@@ -500,7 +536,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <ol>
   <li>\(P^{\rm fl}(t)>0\) for every \(t\in(0,1)\).</li>
   <li>\(D_W(b^{\rm fl}(t))>0\) for every \(t\in[0,1]\).</li>
-  <li>There exist precisely two parameters \(0<t^{\rm in}<t^{\rm out}<1\) at which \(D_Z(b^{\rm fl}(t))=0\), and \(D_Z(b^{\rm fl}(t))>0\) for \(t\in(0,t^{\rm in})\cup(t^{\rm out},1]\).</li>
+  <li>There exist precisely two parameters \(0&lt;t^{\rm in}&lt;t^{\rm out}&lt;1\) at which \(D_Z(b^{\rm fl}(t))=0\), and \(D_Z(b^{\rm fl}(t))>0\) for \(t\in(0,t^{\rm in})\cup(t^{\rm out},1]\).</li>
  </ol>
  <p>Consequently, the far barrier prevents the profile from crossing it from above on the intervals \((0,t^{\rm in})\) and \((t^{\rm out},1)\).</p>
  </div>
@@ -524,7 +560,9 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
 
  <h3 style="margin-top:28px">The profile starts on the correct side of the near barrier</h3>
  <p><span class="tag t-o">BCGS</span>Before tracking the field along the near barrier, we need to know the solution starts on the right side of it in the first place:</p>
- <div class="box"><b>Proposition:</b> The smooth solution \((W,Z)\) agrees with the near barrier \(b_n^{\rm nl}\) to order \(n\) at \(P_s\), and lies above it just after: for the same value of \(W\), its \(Z\)-coordinate is the larger one.</div>
+ <div class="box">
+ <p><b>Proposition.</b> The smooth solution \((W,Z)\) agrees with the near barrier \(b_n^{\rm nl}\) to order \(n\) at \(P_s\), and lies above it just after: for the same value of \(W\), its \(Z\)-coordinate is the larger one.</p>
+ </div>
  <p><b>Proof.</b> Since the smooth solution and the near barrier agree up to order \(n\), the first term where they differ is \(\tfrac{t^{n+1}}{(n+1)!}(W_{n+1},Z_{n+1})+O(t^{n+2})\). Its component normal to the common tangent \((W_1,Z_1)\) at \(P_s\) has sign \(-(W_1,Z_1)\wedge\tfrac{t^{n+1}}{(n+1)!}(W_{n+1},Z_{n+1})\) — positive meaning the solution sits above the tangent line there, negative meaning below — so it suffices to show</p>
  <div class="box">$$W_1Z_{n+1}-Z_1W_{n+1}<0.$$</div>
  <p>Combining the coupling bound with the consecutive-coefficient estimate, we obtain</p>
@@ -546,9 +584,15 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <p>we obtain the following estimate for the coefficients of \(P_n^{\rm nl}\):</p>
  <div class="box">$$\frac{\partial_s^{i-1}P_n^{\rm nl}(0)}{(i-1)!}\ \lesssim\ i\left(\frac{|Z_n|}{n!}\right)^{i/n}\frac{(k-n)^{i/n-\lfloor i/n\rfloor}}{n^{\min\{7,\,\ell(i)\}}},\qquad i\le4n.$$</div>
  <p>Using the preceding coefficient estimates, we identify two leading contributions to \(P_n^{\rm nl}(s)\), of degrees \(n+1\) and \(2n-1\). On the interval under consideration, the remaining terms can be absorbed into relative \(O(n^{-1})\) errors. Computing the coefficients of these two leading terms yields the expansion</p>
- <div class="box">$$P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,\frac{N_{W,0}D_{Z,2}}2\,s^{n+1}\Big(1+O(\tfrac1n)\Big)+n\left(\frac{Z_n}{n!}\right)^2\!\partial_ZD_Z\,N_{W,0}\,s^{2n-1}\Big(1+O(\tfrac1n)\Big).$$</div>
+ <div class="box">$$\begin{aligned}
+P_n^{\rm nl}(s)={}&n\,\frac{Z_n}{n!}\,\frac{N_{W,0}D_{Z,2}}2\,s^{n+1}\Big(1+O(\tfrac1n)\Big)\\
+&+n\left(\frac{Z_n}{n!}\right)^2\!\partial_ZD_Z\,N_{W,0}\,s^{2n-1}\Big(1+O(\tfrac1n)\Big).
+\end{aligned}$$</div>
  <p>Factoring out the common term \(n\,\dfrac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\), we obtain</p>
- $$P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\left[\frac{D_{Z,2}}2\Big(1+O(\tfrac1n)\Big)+\frac{Z_n}{n!}\,\partial_ZD_Z\,s^{n-2}\Big(1+O(\tfrac1n)\Big)\right],$$
+ $$\begin{aligned}
+P_n^{\rm nl}(s)=n\,\frac{Z_n}{n!}\,N_{W,0}\,s^{n+1}\bigg[{}&\frac{D_{Z,2}}2\Big(1+O(\tfrac1n)\Big)\\
+&+\frac{Z_n}{n!}\,\partial_ZD_Z\,s^{n-2}\Big(1+O(\tfrac1n)\Big)\bigg],
+\end{aligned}$$
  <p>By the definition of \(s_{\rm val}\), for \(s\in(0,s_{\rm val})\), the magnitude of the second leading term in the bracket is at most \(99/100\) of the first, before accounting for the relative error terms. For sufficiently large \(n\), the bracket therefore retains the sign of \(D_{Z,2}<0\). Since \(N_{W,0}<0\) and \(Z_n>0\), we conclude that</p>
  <div class="box">$$P_n^{\rm nl}(s)>0,\qquad s\in(0,s_{\rm val}),$$</div>
  <p>establishing the validity of the near barrier on this interval.</p>
@@ -626,7 +670,10 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']],tags:'
  <p>Applying \(m-1\) derivatives to \(D_WW'=N_W\) and evaluating at \(\xi=0\) gives</p>
  $$D_{W,0}W_m=N_{W,m-1}-\sum_{j=0}^{m-2}\binom{m-1}{j}D_{W,m-1-j}W_{j+1}.$$
  <p>For the \(Z\)-equation, since \(D_Z(P_s)=0\), we instead apply \(m\) derivatives to \(D_ZZ'=N_Z\). Isolating all terms involving \(Z_m\), we obtain</p>
- $$\big(mD_{Z,1}+Z_1\partial_ZD_Z(P_s)-\partial_ZN_Z(P_s)\big)Z_m=-\sum_{j=1}^{m-2}\binom mjD_{Z,m-j}Z_{j+1}+\big(N_{Z,m}-\partial_ZN_Z(P_s)Z_m\big)-Z_1\partial_WD_Z(P_s)W_m.$$
+ $$\begin{aligned}
+ \big(mD_{Z,1}+Z_1\partial_ZD_Z(P_s)-\partial_ZN_Z(P_s)\big)Z_m={}&-\sum_{j=1}^{m-2}\binom mjD_{Z,m-j}Z_{j+1}\\
+ &+\big(N_{Z,m}-\partial_ZN_Z(P_s)Z_m\big)-Z_1\partial_WD_Z(P_s)W_m.
+ \end{aligned}$$
  <p>By the expression for \(k(r)\) established above, the coefficient on the left-hand side reduces to</p>
  $$(m-k)D_{Z,1}.$$
  <p>We thus recover the recurrence relations introduced in the Taylor coefficient estimates section. For noninteger \(k\), these relations uniquely determine a formal power series with the prescribed tangent direction.</p>
